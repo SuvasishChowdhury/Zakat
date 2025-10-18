@@ -1,0 +1,9 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<h3 class="text-danger">@ViewBag.ErrorTitle</h3>
+<h4 class="text-danger">@ViewBag.ErrorMessage</h4>
+
+<a asp-action="Index" asp-controller="Home">Click here to navigate the home page.</a>

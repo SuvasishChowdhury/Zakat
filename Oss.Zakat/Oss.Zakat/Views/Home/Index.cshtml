@@ -1,0 +1,258 @@
+﻿@model IEnumerable<Oss.Zakat.Models.Content.programs>
+@{
+    ViewData["Title"] = "Home Page";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+@section Styles {
+    <style type="text/css">
+
+        .child1H {
+            /* width: 100%; */
+            background-color: #c8ef96;
+            /*            padding: 1vw;*/
+            text-align: center;
+            white-space: normal;
+            word-wrap: break-word;
+            font-size: 1.5vw;
+        }
+
+        .child2H {
+            /* width: 100%; */
+            color: blue;
+            /* padding: 2vw;*/
+            text-align: center;
+            white-space: normal;
+            word-wrap: break-word;
+            font-size: 2.5vw;
+        }
+
+        .h1H {
+            /*margin:5px ; padding:10px ;*/
+            color: blue;
+            font-size: 4vw;
+        }
+
+        .h1H1 {
+        }
+
+        .boxh {
+            border: 0.5vw solid;
+            margin: 5px;
+            padding: 4.5vw 3.5vw;
+            border-color: blue;
+            /*  border-color: blue col-xs-12 col-sm-12 col-md-12 col-lg-12*/
+        }
+
+        .boldpH {
+            text-align: center;
+            padding-left: 0px;
+            color: #3b3d8e;
+            padding-top: 6%;
+            /* padding-top: 10%; */
+            height: 100%;
+            width: 100%;
+            text-align: left;
+            font-size: 2.1vw;
+            padding-left: 4vw;
+        }
+    </style>
+}
+
+<div>
+    <div class="row " style=" text-align: center; padding-bottom: 3vw; margin: 1vw">
+        @*<div class="col-xs-1 col-sm-1 col-md-1 col-lg-1">
+
+            </div>*@
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 boxh " style=" ">
+
+
+            <div class="col-xs-4  col-sm-4 col-md-4 col-lg-4" style="border-right:1px solid ;">
+                <img style="width: 15vw;" src="~/images/CZM.png" />
+            </div>
+
+            <div class="col-xs-8 col-sm-8 col-md-8 col-lg-" style="padding: 0px 0px 0px 10px;">
+
+
+
+                <div class="row boldpH" id="">
+                    <p class="" style="font-size:10px;"> <b>Exploring Potentials of Zakat</b></p>
+                </div>
+
+
+            </div>
+
+
+
+        </div>
+    </div>
+
+    <div class="row " style="background-color:#c8ef96; text-align: center; padding:8px 0 0px 0;">
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 " @*style="margin: 5px; padding: 10px 10px 0; "*@>
+
+            <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3">
+                <p class="child1H">
+                    <a href="~/Abouts/Index"><img style="width:95%; height:90%" src="~/images/Dashboard/CzmHome.png" /><h4 style="text-align:center; font-size:10px; font-weight:bold;">সিজেডএম সম্পর্কে</h4></a>
+                </p>
+            </div>
+            <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3">
+                <p class="child1H">
+                    <a href="~/about_zakat/Index"><img style="width: 95%; height: 90%" src="~/images/Dashboard/Home page.png" /><h4 style="text-align:center; font-size:10px;font-weight:bold;">যাকাত সম্পর্কে</h4></a>
+                </p>
+            </div>
+            <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3">
+                <p class="child1H">
+                    @*<a href="~/Transaction/Payment">
+            <img style="width: 95%; height: 90%" src="~/images/Dashboard/DolerHome.png" />
+            <h4 style="text-align:center; font-size:10px; font-weight:bold;">
+                যাকাত/সাদাকাহ প্রদান
+            </h4>
+        </a>*@
+                    <a href="https://czm-bd.org/pay_zakat/">
+                        <img style="width: 95%; height: 90%" src="~/images/Dashboard/DolerHome.png" />
+                        <h4 style="text-align:center; font-size:10px; font-weight:bold;">
+                            যাকাত/সাদাকাহ প্রদান
+                        </h4>
+                    </a>
+                </p>
+                @*<img style="width:40%" src="~/images/Doller.png" />*@
+            </div>
+            <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3">
+
+
+                @*<img style="width:40%" src="~/images/Dashboard/cal21.png" />*@
+                <p class="child1H">
+                    <a href="~/Calculators/ZakatCalculate">
+                        <img style="width: 95%; height: 90%" src="~/images/Dashboard/CalHome.png" />
+                        <h4 style="text-align:center; font-size:10px; font-weight:bold;">
+                            যাকাত ক্যালকুলেটর
+                        </h4>
+                    </a>
+
+                </p>
+            </div>
+
+
+
+        </div>
+
+    </div>
+    <div class="col-sm-10 col-md-10 col-lg-10" style="text-align:center; padding-top: 1vw; ">
+        <p class="h1H" style="">
+            <u>
+                <b>
+                    যাকাত ভিত্তিক কর্মসূচী
+                </b>
+            </u>
+        </p>
+    </div>
+    <div class="row" style=" text-align: center;">
+        @*<div class="d-flex justify-content-center">...</div>*@
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 ImageClass" style="">
+            @foreach (var item in Model.Select((value, i) => (value, i)))
+            {
+                if (item.i == 0 || item.i == 3 || item.i == 6 || item.i == 9)
+                {
+                    @:<div class="row">
+                    }
+                    <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 justify-content-center">
+                        <a href="/programs/Index/@item.value.ID">
+                            @*<img src="~/images/Dashboard/insaniat (1).png" />*@
+                            <img src='~/UploadImages/@item.value.ImagePath' alt="Image Deleted From Files" width="150" height="100" id="Image1" />
+                            @item.value.Pro_Title
+                        </a>
+                    </div>
+                    @if (item.i == 2 || item.i == 5 || item.i == 8)
+                    {
+                    @:</div>
+                }
+                }
+        </div>
+    </div>
+    <!--<div class="row" style=" text-align: center;">-->
+    @*<div class="d-flex justify-content-center">...</div>*@
+    <!--<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 ImageClass" style="">
+            <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
+                <a href="/programs/Index/1">
+                    <img src="~/images/Dashboard/insaniat (1).png" />
+                    <p class="child2H">জরুরী মানবিক সহায়তা কর্মসূচী </p>
+                </a>
+            </div>
+            <div class="col-xs-4  col-sm-4 col-md-4 col-lg-4">
+                <a href="/programs/Index/2">
+                    <img src="~/images/Dashboard/jeebika.png" />
+                    <p class="child2H">আয়বর্ধন ও মানব উন্নয়ন কর্মসূচী </p>
+                </a>
+            </div>
+            <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
+                <a href="/programs/Index/3">
+                    <img src="~/images/Dashboard/mudareeb (4).png" />
+                    <p class="child2H">ক্ষুদ্র উদ্দোক্তা উন্নয়ন কর্মসূচী </p>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="row " style=" text-align: center;">
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 ImageClass" style="">
+            <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
+                <a href="/programs/Index/4">
+                    <img src="~/images/Dashboard/bikash.png" />
+                    <p class="child2H">কারিগরি প্রশিক্ষণ ও কর্মসংস্থান কর্মসূচী </p>
+                </a>
+
+            </div>
+            <div class="col-xs-4  col-sm-4 col-md-4 col-lg-4">
+                <a href="/programs/Index/5">
+                    <img src="~/images/Dashboard/ferdousi (1).png" />
+                    <p class="child2H">স্বাস্থ্যসেবা কর্মসূচী </p>
+                </a>
+
+            </div>
+            <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
+                <a href="/programs/Index/6">
+                    <img src="~/images/Dashboard/gulbagicha.png" />
+                    <p class="child2H">শিক্ষা ও পুষ্টী সহায়তা কর্মসূচী </p>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="row center " style=" text-align: center;">
+        <div class="col-sm-12 col-md-12 col-lg-12 ImageClass  center" style="">
+            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+                <a href="/programs/Index/7">
+                    <img src="~/images/Dashboard/genius.png" />
+                    <p class="child2H"> বৃত্তি কর্মসূচী </p>
+                </a>
+            </div>
+            <div class="col-xs-6  col-sm-6 col-md-6 col-lg-6">
+                <a href="/programs/Index/8">
+                    <img src="~/images/Dashboard/awah.png" />
+                    <p class="child2H"> সচেতনতা সৃষ্টি কর্মসূচী </p>
+                </a>
+            </div>
+
+        </div>
+
+    </div>-->
+</div>
+@section Scripts{
+    <script>
+        $("#div1").on("click", function () {
+            window.location = "/programs/Index" + "#p1";
+            //$("#js-btn").load("/programs/Index #p4");
+
+        });
+        $("#div2").on("click", function () {
+            window.location = "/programs/Index" + "#p2";
+            //$("#js-btn").load("/programs/Index #p4");
+
+        });
+        $("#js-btn").on("click", function () {
+            window.location = "/programs/Index" + "#p4";
+            //$("#js-btn").load("/programs/Index #p4");
+
+        });
+    </script>
+
+}

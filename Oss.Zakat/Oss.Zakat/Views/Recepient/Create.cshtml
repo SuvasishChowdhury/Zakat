@@ -1,0 +1,115 @@
+﻿@model Oss.Zakat.Models.Entity.Recepient
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="col-lg-12 col-md-12 col-sm-12">
+    <div class="row">
+        <div class="box">
+            <div class="box-danger">
+                <div class="box-header bg-success">
+                    <h3>
+                        Create Zakat Recepient:
+                    </h3>
+                </div>
+                <!-- /.box-header -->
+                <div class="box-body">
+                    <!--Body Will by Start Here-->
+                    <div class="col-md-3"></div>
+                    <div class="col-md-6">
+
+
+                        <div class="form-group">
+                            <form asp-action="Create" asp-controller="Recepient" asp-antiforgery="true" role="form" method="post">
+                                <fieldset>
+                                    <legend>
+                                        <i class="fa fa-user-plus" aria-hidden="true"></i>
+                                        @if (ViewBag.Message != null)
+                                        {
+                                            <span class="alert-success">Zakat Recepient Create @ViewBag.Message</span>
+                                        }
+                                    </legend>
+                                    <div class="form-group col-md-12">
+                                        <label asp-for="RecepientType" class="col-form-label"></label>
+
+
+                                        <select asp-for="RecepientType" asp-items="@Model.RecepientTypes" class="form-control">
+                                            <option selected="selected" value="">Please Select</option>
+                                        </select>
+                                        <span asp-validation-for="RecepientType" class="text-danger"></span>
+
+
+                                    </div>
+
+                                    <div class="form-group col-md-12">
+                                        <label asp-for="Name" class="col-form-label"></label>
+
+                                        <input asp-for="Name" class="form-control" autocomplete="off" placeholder="Contact Person" />
+
+                                        <span asp-validation-for="Name" class="text-danger"></span>
+
+                                    </div>
+                                    <div class="form-group col-md-12">
+                                        <label asp-for="OrganizationName" class="col-form-label"></label>
+
+                                        <input asp-for="OrganizationName" class="form-control" autocomplete="off" placeholder="Organization Name" />
+
+                                        <span asp-validation-for="OrganizationName" class="text-danger"></span>
+
+                                    </div>
+
+                                    <div class="form-group col-md-12">
+                                        <label asp-for="Email" class="col-form-label"></label>
+
+                                        <input asp-for="Email" class="form-control" autocomplete="off" placeholder="Email" />
+
+                                        <span asp-validation-for="Email" class="text-danger"></span>
+
+                                    </div>
+
+                                    <div class="form-group col-md-12">
+                                        <label asp-for="Phone" class="col-form-label"></label>
+                                        <input asp-for="Phone" type="text" class="form-control" autocomplete="off" placeholder="Phone" />
+
+                                        <span asp-validation-for="Phone" class="text-danger"></span>
+
+
+                                    </div>
+                                    <div class="form-group col-md-12">
+                                        <label asp-for="Address" class="col-form-label"></label>
+                                        <input asp-for="Address" type="text" class="form-control" autocomplete="off" placeholder="Address" />
+
+                                        <span asp-validation-for="Address" class="text-danger"></span>
+
+
+                                    </div>
+                                    <div class="form-group col-md-12">
+
+                                        <label asp-for="RefName" class="col-form-label"></label>
+                                        <input asp-for="RefName" type="text" class="form-control" autocomplete="off" placeholder="Reference" />
+
+                                        <span asp-validation-for="RefName" class="text-danger"></span>
+
+
+                                    </div>
+
+                                    <div class="form-group col-md-12">
+                                        <input type="button" class="btn pull-left" onclick="window.location='/Recepient/Create';" value="Reset" />
+                                        <input type="submit" value="Add Zakat Recepient" class="submit btn btn-success pull-right">
+                                    </div>
+                                </fieldset>
+                            </form>
+
+                        </div>
+                    </div>
+                    <div class="col-md-3"></div>
+                </div>
+                <div class="box-footer">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

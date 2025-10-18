@@ -1,0 +1,144 @@
+﻿@model Oss.Zakat.Models.Entity.Disburse;
+@{
+    ViewData["Title"] = "Disburse";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@*<h2>Payment Now</h2>*@
+
+<section class="col-lg-12 col-md-12 col-sm-12">
+    <div class="row">
+        <div class="box">
+            <div class="box-danger">
+                <div class="box-header bg-success">
+                    <h3></h3>
+                </div>
+                <div class="box-body">
+                    <div class="col-md-3">
+
+                    </div>
+                    <div class="col-md-6">
+                        <form asp-action="Disburse" asp-controller="Transaction" asp-antiforgery="true" role="form" method="post">
+
+                            <fieldset>
+                                <legend>
+                                    <img src="~/images/payhere.png" height="75" width="75" />
+                                    @if (ViewBag.Message != null)
+                                    {
+                                        <span class="alert-success">Disburse @ViewBag.Message</span>
+                                    }
+                                    else
+                                    { <span>    Disburse Zakat</span>}
+                                </legend>
+
+                                <div class="form-group col-md-12">
+                                    <select asp-for="RecepientType" asp-items="@Model.RecepientTypes" class="form-control" autocomplete="off">
+                                        <option value="0">--Select Recepient Type--</option>
+
+                                    </select>
+                                    <span asp-validation-for="RecepientType" class="text-danger"></span>
+                                </div>
+
+                                <div class="form-group col-md-12">
+                                    <div class="input-group">
+
+                                        <input asp-for="AvailableAmount" class="form-control" autocomplete="off" readonly value="0" />
+                                        <span class="input-group-addon">Available Amount</span>
+                                    </div>
+                                    <span asp-validation-for="AvailableAmount" class="text-danger"></span>
+                                </div>
+                                <div class="form-group col-md-12">
+                                    <select asp-for="RecepientId" asp-items="@Model.RecepientList" class="form-control" autocomplete="off">
+                                        <option value="0">--Select Recepient--</option>
+
+                                    </select>
+                                    <span asp-validation-for="RecepientId" class="text-danger"></span>
+                                </div>
+
+                                <div class="form-group col-md-12">
+                                    <div class="input-group">
+
+                                        <input asp-for="DisburseAmount" type="number" class="form-control" autocomplete="off" placeholder="Enter Amount" />
+                                        <span class="input-group-addon">Disburse Amount</span>
+                                    </div>
+
+                                    <span asp-validation-for="DisburseAmount" class="text-danger"></span>
+                                    <span asp-validation-for="IsValidAmount" class="text-danger"></span>
+                                </div>
+                                <div class="form-group col-md-12">
+                                    <select asp-for="DisburseCurrencyType" asp-items="Html.GetEnumSelectList<EnumCurrency>()" class="form-control" autocomplete="off">
+                                        <option value="0">--Select Disburse Method--</option>
+
+                                    </select>
+                                    <span asp-validation-for="DisburseCurrencyType" class="text-danger"></span>
+                                </div>
+                                <div class="form-group col-md-12">
+                                    <textarea asp-for="Note" rows="4" class="form-control" placeholder="Note"></textarea>
+                                </div>
+                                <div class="form-group col-md-12" style="margin-top: 25px;">
+                                    <input type="button" class="btn pull-left" onclick="window.location='/Transaction/Disburse';" value="Reset" />
+                                    <button type="submit" id="btnsave" class="btn btn-primary pull-right"><i class="fa fa-money"></i> Disburse Now</button>
+                                </div>
+                            </fieldset>
+                        </form>
+                    </div>
+                    <div class="col-md-3">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+@section scripts {
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#Date').datepicker({
+                dateFormat: 'dd/M/yyyy'
+            });
+        });
+
+
+        $("#RecepientType").change(function (e) {
+            $('#AvailableAmount').val(0);
+            ///populate controls with data from PRSlave
+            $.ajax({
+                type: "GET",
+                url: "/Transaction/AvailableAmountForType/" + $("#RecepientType :selected").val(),
+                datatype: "Json",
+
+                success: function (data) {
+
+                    if (data) {
+                        $('#AvailableAmount').val(data);
+
+                    }
+
+                }
+            });
+            $("#RecepientId").empty();
+            $.ajax({
+                type: "GET",
+                url: "/Transaction/RecepientByType/" + $("#RecepientType :selected").val(),
+                datatype: "Json",
+
+                success: function (data) {
+
+                    if (data) {
+                        $("#RecepientId").append("<option value=''>--Select Recepient--</option>");
+                        $(data).each(function (index, item) {
+                            $("#RecepientId").append("<option value='" + item.value + "'>" + item.text + "</option>");
+                        });
+
+                    }
+
+                }
+            });
+        });
+
+    </script>
+}

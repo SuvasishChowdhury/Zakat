@@ -1,0 +1,744 @@
+﻿@model Oss.Zakat.Models.ViewModels.CalculatorVM
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Cal";
+}
+<link href="~/css/style1.css" rel="stylesheet" type="text/css" media="screen" runat="server"/>
+<style>
+    .tblLayout{
+        position: absolute;
+    }
+</style>
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="col-md-12 col-lg-12 col-xs-12 col-sm-12">
+            <div class="box-info ">
+                <div class="box-header">
+                    <h1 style="text-align:center;">
+                        <b> Calculate your ZAKAT in 4 simple steps</b>
+                    </h1>
+                </div>
+                <div class="box-body">
+                    <div class="multisteps-form">
+                        <!--progress bar-->
+                        <div class="row">
+                            <div class="col-md-2">
+                            </div>
+                            <div class="col-md-8">
+                                <div class="multisteps-form__progress">
+                                    <button class="multisteps-form__progress-btn js-active" type="button" title="Step 1" style="color:#ff0000">Start</button>
+                                    <button class="multisteps-form__progress-btn" type="button" title="Step 2" style="color:#ff0000">Assets</button>
+                                    <button class="multisteps-form__progress-btn" type="button" title="Step 3" style="color:#ff0000">Liabilities</button>
+                                    <button class="multisteps-form__progress-btn" type="button" title="Step 4" style="color:#ff0000">Total</button>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                            </div>
+                        </div>
+                        <br />
+                        <div class="row">
+                            <form class="multisteps-form__form" asp-action="Cal">
+                                <div asp-validation-summary="ModelOnly" class=""></div>
+                                @Html.HiddenFor(model => model.NisabValue, new { id = "nv" })
+                                @Html.HiddenFor(model => model.NisabRate, new { id = "nr" })
+                                <!--single form panel-->
+                                <div class="multisteps-form__panel shadow p-4 rounded bg-white js-active" data-animation="scaleIn">
+                                    <div class="multisteps-form__content">
+                                        <div class="col-md-12">
+                                            <div class="box">
+                                                <div class="box-success">
+                                                    <div class="box-header">
+                                                        <span class="fakeLabel labelbox box-solid">
+                                                            <b><b style="color:red">Have you already calculated your payment?</b></b>
+                                                            <label for="chkYes" style="color:green">
+                                                                <input asp-for="IsCalculated" value="1" type="radio" id="chkYes" name="chkCalAmount" onclick="ShowHideDiv()" />
+                                                                <b>Yes</b>
+                                                            </label>
+                                                            <label for="chkNo" style="color:deeppink">
+                                                                <input type="radio" id="chkNo"  name="chkCalAmount" onclick="ShowHideDiv()" />
+                                                                <b>No</b>
+                                                            </label>
+                                                        </span>
+                                                    </div>
+                                                    <div class="box-body">
+                                                        <div id="dvCalAm" style="display: none">
+                                                            <b style="color:red"> Calculated Zakat Amount:</b>
+                                                            <input type="text" asp-for="CalCulated_Amount" id="txtAmount" class="form-control" placeholder="Input calculated amount here." />
+                                                            <br />
+                                                            <br />
+                                                            <div class="button_cont" align="center">
+                                                                <a class="btn btn-info form-control" onclick="MakePayment()">Make Payment<i class="fa fa-arrow-right"></i></a>
+                                                            </div>
+                                                        </div>
+                                                        <div id="dvCalmN" style="display: none">
+                                                            <div class="row">
+                                                                <div class="box-header">
+                                                                    <div class="box-info box-solid">
+                                                                        <div class="box-header with-border" style="background-color:deepskyblue">
+                                                                            <h2 class="box-title" style="text-align:center">
+                                                                                What assets do you have ?
+                                                                            </h2>
+                                                                        </div>
+                                                                        <div id="items">
+                                                                            &nbsp; <input type="checkbox" class="checks" value="Cash" id="cashCheck" />&nbsp;Cash &nbsp;&nbsp;
+                                                                            <input type="checkbox" class="checks" value="Gold" id="goldCheck" />&nbsp;Gold&nbsp;&nbsp;
+                                                                            <input type="checkbox" class="checks" value="Silver" id="silverCheck" />&nbsp;Silver&nbsp;&nbsp;<br />
+                                                                            &nbsp;  <input type="checkbox" class="checks" value="Share" id="shareCheck" />&nbsp;Shares&nbsp;&nbsp;
+                                                                            <input type="checkbox" class="checks" value="Debts owed to you" id="debtCheck" />&nbsp;Debts owed to you&nbsp;&nbsp;<br />
+                                                                            &nbsp; <input type="checkbox" class="checks" value="Pension" id="pensionCheck" />&nbsp;&nbsp;Pension
+                                                                            <input type="checkbox" class="checks" value="Business Assets" id="businessCheck" />&nbsp;Business Assets<br /><br />
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="row">
+                                                                <div class="box-header">
+                                                                    <div class="box-info box-solid">
+                                                                        <div class="box-header with-border" style="background-color:deepskyblue">
+                                                                            <h2 class="box-title" style="text-align:center">
+                                                                                What liabilities do you have ?
+                                                                            </h2>
+                                                                        </div>
+                                                                        <div>
+                                                                            &nbsp; <input type="checkbox" class="checks" value="pliabilities" id="pslCheck" />&nbsp;Personal Liabilities &nbsp;&nbsp;
+                                                                            <input type="checkbox" class="checks" value="Gold" id="bslCheck" />&nbsp;Business Liabilities&nbsp;&nbsp;
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div>
+                                                                <button class="btn btn-primary ml-auto js-btn-next" type="button" typeof="submit" title="Next" value="Click" onclick="passValue();">Next</button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-1"></div>
+                                    </div>
+                                </div>
+                                <!--ASSETS-->
+                                <div class="multisteps-form__panel shadow p-4 rounded bg-white" data-animation="scaleIn">
+                                    <div class="box-header with-border; text-center box-body" style="background-color:white;color:red">
+                                        <h2 class="box-title" style="text-align:center">
+                                            <b>Your holding assets</b>  
+                                        </h2>
+                                    </div>
+                                    <br/>                                    
+                                    <div class="multisteps-form__content p-2 rounded bg-white"  >
+                                        <div class="box-body" id="cashBlock">
+                                            <div class="col-12 m-auto  ">
+                                                <div class="form-row mt-6">
+                                                    <div class="box box-info box-solid">
+                                                        <div class="box-header with-border">
+                                                            <h3 class="box-title" style="text-align:center">
+                                                                Cash
+                                                            </h3>
+                                                        </div>
+                                                        <div class="box-body">
+                                                            <table id="dynamic_field" class="table table-bordered">
+                                                                <tr>
+                                                                    <td><input type="text" class="form-control" placeholder="Enter item (name)" /></td>
+                                                                    <td><input type="number" class="form-control" /></td>
+                                                                    <td><button type="button" name="add" id="add" class="btn btn-success"><b>+</b></button></td>
+                                                                </tr>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <br />
+                                        </div>
+                                        <div class="box-body" id="goldBlock">
+                                            <div class="col-12 m-auto  ">
+                                                <div class="form-row mt-6">
+                                                    <div class="box box-info box-solid">
+                                                        <div class="box-header with-border">
+                                                            <h3 class="box-title" style="text-align:center">
+                                                                Gold
+                                                            </h3>
+                                                        </div>
+                                                        <div class="box-body">
+                                                            <table id="dynamic_field1" class="table table-bordered">
+                                                                <tr>
+                                                                    <td><input type="text" class="form-control" placeholder="Enter item (name)" /></td>
+                                                                    <td><input type="number" class="form-control" /></td>
+                                                                    <td><button type="button" name="add1" id="add1" class="btn btn-success"><b>+</b></button></td>
+                                                                </tr>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <br />
+                                        </div>
+                                        <div class="box-body" id="silverBlock">
+                                            <div class="col-12 m-auto  ">
+                                                <div class="form-row mt-6">
+                                                    <div class="box box-info box-solid">
+                                                        <div class="box-header with-border">
+                                                            <h3 class="box-title" style="text-align:center">
+                                                                Silver
+                                                            </h3>
+                                                            <div class="box-tools pull-right">
+                                                            </div>
+                                                        </div>
+                                                        <div class="box-body">
+                                                            <table id="dynamic_field2" class="table table-bordered">
+                                                                <tr>
+                                                                    <td><input type="text" class="form-control" placeholder="Enter item (name)" /></td>
+                                                                    <td><input type="number" class="form-control" /></td>
+                                                                    <td><button type="button" name="add2" id="add2" class="btn btn-success"><b>+</b></button></td>
+                                                                </tr>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <br />
+                                        </div>
+                                        <div class="box-body" id="shareBlock">
+                                            <div class="col-12 m-auto  ">
+                                                <div class="form-row mt-6">
+                                                    <div class="box box-info box-solid">
+                                                        <div class="box-header with-border">
+                                                            <h3 class="box-title" style="text-align:center">
+                                                                Shares -(100% Trading Value /25% investment value)
+                                                            </h3>
+                                                            <div class="box-tools pull-right">
+                                                            </div>
+                                                        </div>
+                                                        <div class="box-body">
+                                                            <table id="dynamic_field3" class="table table-bordered">
+                                                                <tr>
+                                                                    <td><input type="text" class="form-control" placeholder="Enter item (name)" /></td>
+                                                                    <td><input type="number" class="form-control" /></td>
+                                                                    <td><button type="button" name="add3" id="add3" class="btn btn-success"><b>+</b></button></td>
+                                                                </tr>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <br />
+                                        </div>
+                                        <div class="box-body" id="pensionBlock">
+                                            <div class="col-12 m-auto  ">
+                                                <div class="form-row mt-6">
+                                                    <div class="box box-info box-solid">
+                                                        <div class="box-header with-border">
+                                                            <h3 class="box-title" style="text-align:center">
+                                                                Pension
+                                                            </h3>
+                                                            <div class="box-tools pull-right">
+                                                            </div>
+                                                        </div>
+                                                        <div class="box-body">
+                                                            <table id="dynamic_field4" class="table table-bordered">
+                                                                <tr>
+                                                                    <td><input type="text" class="form-control" placeholder="Enter item (name)" /></td>
+                                                                    <td><input type="number" class="form-control" /></td>
+                                                                    <td><button type="button" name="add4" id="add4" class="btn btn-success"><b>+</b></button></td>
+                                                                </tr>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <br />
+                                        </div>
+                                        <div class="box-body" id="debtBlock">
+                                            <div class="col-12 m-auto  ">
+                                                <div class="form-row mt-6">
+                                                    <div class="box box-info box-solid">
+                                                        <div class="box-header with-border">
+                                                            <h3 class="box-title" style="text-align:center">
+                                                                Debts owed to you
+                                                            </h3>
+                                                        </div>
+                                                        <div class="box-body">
+                                                            <table id="dynamic_field5" class="table table-bordered">
+                                                                <tr>
+                                                                    <td><input type="text" class="form-control" placeholder="Enter item (name)" /></td>
+                                                                    <td><input type="number" class="form-control" /></td>
+                                                                    <td><button type="button" name="add5" id="add5" class="btn btn-success"><b>+</b></button></td>
+                                                                </tr>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <br />
+                                        </div>
+                                        <div class="box-body" id="businessBlock">
+                                            <div class="col-12 m-auto  ">
+                                                <div class="form-row mt-6">
+                                                    <div class="box box-info box-solid">
+                                                        <div class="box-header with-border">
+                                                            <h3 class="box-title" style="text-align:center">
+                                                                Business Assets
+                                                            </h3>
+                                                            <div class="box-tools pull-right">
+                                                            </div>
+                                                        </div>
+                                                        <div class="box-body">
+                                                            <table id="dynamic_field6" class="table table-bordered">
+                                                                <tr>
+                                                                    <td><input type="text" class="form-control" placeholder="Enter item (name)" /></td>
+                                                                    <td><input type="number" class="form-control" /></td>
+                                                                    <td><button type="button" name="add6" id="add6" class="btn btn-success"><b>+</b></button></td>
+                                                                </tr>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <br />
+                                        </div>
+                                        <div class="button-row d-flex mt-4">
+                                            <button class="btn btn-primary js-btn-prev" type="button" title="Prev">Back</button>
+                                            <button class="btn btn-primary ml-auto js-btn-next" type="button" typeof="submit" title="Next" value="Click" onclick="passValue(); Calculate();">Next</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--Liabilitiesss-->
+                                <div class="multisteps-form__panel shadow p-4 rounded bg-white" data-animation="scaleIn">
+                                    <div class="box-header with-border; text-center box-body" style="background-color:white;color:red">
+                                        <h2 class="box-title" style="text-align:center">
+                                            <b>Your Liabilities</b> 
+                                        </h2>
+                                    </div>                                 
+                                    <div class="multisteps-form__content">
+                                        <div class="row" id="bslBlock">
+                                            <div class="col-12 m-auto  ">
+                                                <div class="form-row mt-6">
+                                                    <div class="box box-info box-solid">
+                                                        <div class="box-header with-border">
+                                                            <h3 class="box-title" style="text-align:center">
+                                                                Personal Liabilities
+                                                            </h3>
+                                                            <div class="box-tools pull-right">
+                                                            </div>
+                                                        </div>
+                                                        <div class="box-body">
+                                                            <table id="dynamic_field7" class="table table-bordered">
+                                                                <tr>
+                                                                    <td><input type="text" class="form-control" placeholder="Enter item (name)" /></td>
+                                                                    <td><input type="number" class="form-control" /></td>
+                                                                    <td><button type="button" name="add7" id="add7" class="btn btn-success"><b>+</b></button></td>
+                                                                </tr>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <br />
+                                        <div class="row" id="pslBlock">
+                                            <div class="col-12 m-auto  ">
+                                                <div class="form-row mt-6">
+                                                    <div class="box box-info box-solid">
+                                                        <div class="box-header with-border">
+                                                            <h3 class="box-title" style="text-align:center">
+                                                                Business Liabilities
+                                                            </h3>
+                                                            <div class="box-tools pull-right">
+                                                            </div>
+                                                        </div>
+                                                        <div class="box-body">
+                                                            <table id="dynamic_field8" class="table table-bordered">
+                                                                <tr>
+                                                                    <td><input type="text" class="form-control" placeholder="Enter item (name)" /></td>
+                                                                    <td><input type="number" class="form-control" /></td>
+                                                                    <td><button type="button" name="add8" id="add8" class="btn btn-success"><b>+</b></button></td>
+                                                                </tr>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <br />
+                                        <div class="form-group">
+                                        </div>
+                                        <br />
+                                        <div class="row">
+                                            <div class="button-row d-flex mt-4 col-12">
+                                                <button class="btn btn-primary js-btn-prev" type="button" title="Prev">Back</button>
+                                                <button class="btn btn-primary ml-auto js-btn-next" type="button" typeof="submit" title="Next" value="Click" onclick="passValue();  Calculate();">Next</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--TOTAL panel-->
+                                <div class="multisteps-form__panel shadow p-4 rounded bg-white" data-animation="scaleIn">
+                                    <div class="multisteps-form__content">
+                                        <div class="col-md-12">
+                                            <div class="box">
+                                                <div class="box-body">
+                                                    <div class="form-row">
+                                                        <div class="box-header with-border" style="background-color:deepskyblue; height:60px;">
+                                                            <h3 class="multisteps-form__title" style="color:red"><b>Calculation details</b></h3><br />
+                                                        </div>
+                                                        <div class="box-header with-border">
+                                                            <div class="row">
+                                                                <div class="col-md-6 col-lg-6 col-sm-6 col-xs-6">
+                                                                    <p>Total Assets amount&nbsp;:&nbsp;&nbsp;&nbsp;&nbsp;<input id="total" value="0" class="form-control" /></p><br />
+                                                                    <p>Total Liabilities amount:<input id="totalLi" value="0" class="form-control" /></p><br />
+                                                                    <p>Net Total  Balance  &nbsp;&nbsp;:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;<input id="netB1" value="0" class="form-control" /></p><br />
+                                                                    <p>Total payable Zakat&nbsp;:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input id="total1" value="0" class="form-control" /></p>
+                                                                </div>
+                                                                <div class="col-md-6 col-lg-6 col-sm-6 col-xs-6 " style="background-color:lightskyblue">
+                                                                    <div class="box-body with-border" >
+                                                                        <label id="nza" style="color:red"></label>
+                                                                        <p style="font-size:medium">Remember you only pay Zakat if your net <br/>assets equal or exceed the Nisab(threshold).</p>
+                                                                        <p style="font-size:medium;color:red">Today's Nisab value=@Model.NisabValue<span>tk</span></p>
+                                                                        <p style="font-size:medium">Note: If you only have gold as an asset, then the Nisab measure for gold must be used. If however, you have a mix of assets, then the Nisab level for silver should be used.</p>
+                                                                        <p style="font-size:medium">The Nisab threshold for gold is 87.48g of gold.</p>
+                                                                        <p style="font-size:initial">The Nisab threshold for silver is 612.36g. The Zakat is then payable at 2.5% of your net asset total.</p>
+                                                                    </div>                                                                   
+                                                                </div>
+                                                            </div>                                                          
+                                                          </div>
+                                                        <div class="col-lg-12 col-md-6 mt-4">                                                           
+                                                        <div class="form-row mt-4">
+                                                            <button class="btn btn-primary js-btn-prev" type="button" title="Prev">Back</button>
+                                                             <a class="btn btn-info" onclick="MakePayment2()">Make Payment<i class="fa fa-arrow-right"></i></a>
+                                                        </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <br />
+                                    <br />
+                                    <br />
+                                    <br />
+                                    <br />
+                                    <br />
+                                    <br />
+                                    <br />
+                                    <br />
+                                    <br />
+                                    <br />
+                                    <br />
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- partial -->
+@section scripts{
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#cashBlock').hide();
+            $('#goldBlock').hide();
+            $('#silverBlock').hide();
+            $('#pensionBlock').hide();
+            $('#debtBlock').hide();
+            $('#shareBlock').hide();
+            $('#businessBlock').hide();
+            $('#pslBlock').hide();
+            $('#bslBlock').hide();
+
+        });
+        //input field increment for cash
+        	        var i=1;
+	        $('#add').click(function(){
+	        	i++;
+	        	//$('#dynamic_field').append('<tr id="row'+i+'"><td><input type="text" placeholder="Enter item(name)" /></td><td><input class="price" id="in_'+i+'" type="text" name="name[]" value=0 placeholder="Enter your item name" class="name_list" id="cash" /></td><td><button type="button" name="remove" id="'+i+'" class="btn btn-danger btn_remove">-</button></td></tr>');
+                $('#dynamic_field').append('<tr id="row' + i + '"><td><input type="text" class="form-control" placeholder="Enter item(name)" /></td><td ><input type="number" class="form-control" /></td><td><button type="button" name="remove" id="' + i + '" class="btn btn-danger btn_remove"><b>-</b></button></td></tr>');
+	        });
+
+	        $(document).on('click', '.btn_remove', function(){
+	        	var button_id = $(this).attr("id");
+	        	$('#row'+button_id+'').remove();
+            });
+         //input field increment for gold
+         var i=1;
+	        $('#add1').click(function(){
+	        	i++;
+	        	$('#dynamic_field1').append('<tr id="row' + i + '"><td><input type="text" class="form-control" placeholder="Enter item(name)" /></td><td ><input type="number" class="form-control" /></td><td><button type="button" name="remove" id="' + i + '" class="btn btn-danger btn_remove"><b>-</b></button></td></tr>');
+	        });
+         
+	        $(document).on('click', '.btn_remove', function(){
+	        	var button_id = $(this).attr("id");
+	        	$('#row'+button_id+'').remove();
+            });
+        //input field increment for silver
+         var i=1;
+	        $('#add2').click(function(){
+	        	i++;
+	        	$('#dynamic_field2').append('<tr id="row' + i + '"><td><input type="text" class="form-control" placeholder="Enter item(name)" /></td><td ><input type="number" class="form-control" /></td><td><button type="button" name="remove" id="' + i + '" class="btn btn-danger btn_remove"><b>-</b></button></td></tr>');
+	        });
+         
+	        $(document).on('click', '.btn_remove', function(){
+	        	var button_id = $(this).attr("id");
+	        	$('#row'+button_id+'').remove();
+	        });
+        //input field increment for share
+      
+         var i=1;
+	        $('#add3').click(function(){
+	        	i++;
+	        	$('#dynamic_field3').append('<tr id="row' + i + '"><td><input type="text" class="form-control" placeholder="Enter item(name)" /></td><td ><input type="number" class="form-control" /></td><td><button type="button" name="remove" id="' + i + '" class="btn btn-danger btn_remove"><b>-</b></button></td></tr>');
+	        });
+         
+	        $(document).on('click', '.btn_remove', function(){
+	        	var button_id = $(this).attr("id");
+	        	$('#row'+button_id+'').remove();
+	        });
+          //input field increment for pension
+          var i=1;
+	        $('#add4').click(function(){
+	        	i++;
+	        	$('#dynamic_field4').append('<tr id="row' + i + '"><td><input type="text" class="form-control" placeholder="Enter item(name)" /></td><td ><input type="number" class="form-control" /></td><td><button type="button" name="remove" id="' + i + '" class="btn btn-danger btn_remove"><b>-</b></button></td></tr>');
+	        });
+         
+	        $(document).on('click', '.btn_remove', function(){
+	        	var button_id = $(this).attr("id");
+	        	$('#row'+button_id+'').remove();
+            });
+            //input field increment for debts
+         var i=1;
+	        $('#add5').click(function(){
+	        	i++;
+	        	$('#dynamic_field5').append('<tr id="row' + i + '"><td><input type="text" class="form-control" placeholder="Enter item(name)" /></td><td ><input type="number" class="form-control" /></td><td><button type="button" name="remove" id="' + i + '" class="btn btn-danger btn_remove"><b>-</b></button></td></tr>');
+	        });
+         
+	        $(document).on('click', '.btn_remove', function(){
+	        	var button_id = $(this).attr("id");
+	        	$('#row'+button_id+'').remove();
+            });
+        //input field increment for BAssets
+         var i=1;
+	        $('#add6').click(function(){
+	        	i++;
+	        	$('#dynamic_field6').append('<tr id="row' + i + '"><td><input type="text" class="form-control" placeholder="Enter item(name)" /></td><td ><input type="number" class="form-control" /></td><td><button type="button" name="remove" id="' + i + '" class="btn btn-danger btn_remove"><b>-</b></button></td></tr>');
+	        });
+         
+	        $(document).on('click', '.btn_remove', function(){
+	        	var button_id = $(this).attr("id");
+	        	$('#row'+button_id+'').remove();
+            });
+         //input field increment for Business Liabilities
+
+         var i=1;
+	        $('#add7').click(function(){
+	        	i++;
+	        	$('#dynamic_field7').append('<tr id="row' + i + '"><td><input type="text" class="form-control" placeholder="Enter item(name)" /></td><td ><input type="number" class="form-control" /></td><td><button type="button" name="remove" id="' + i + '" class="btn btn-danger btn_remove"><b>-</b></button></td></tr>');
+	        });
+         
+	        $(document).on('click', '.btn_remove', function(){
+	        	var button_id = $(this).attr("id");
+	        	$('#row'+button_id+'').remove();
+            });
+         //input field increment for Personal Liabilities
+        var i=1;
+	        $('#add8').click(function(){
+	        	i++;
+	        	$('#dynamic_field8').append('<tr id="row' + i + '"><td><input type="text" class="form-control" placeholder="Enter item(name)" /></td><td ><input type="number" class="form-control" /></td><td><button type="button" name="remove" id="' + i + '" class="btn btn-danger btn_remove"><b>-</b></button></td></tr>');
+	        });
+         
+	        $(document).on('click', '.btn_remove', function(){
+	        	var button_id = $(this).attr("id");
+	        	$('#row'+button_id+'').remove();
+            });
+        //  Checkbox
+
+        function getvalue() {
+            var checks = document.getElementsByClassName('checks');
+            var str ='';
+            for (i = 0; i < 7; i++) {
+                if (checks[i].checked == true) {
+                    str += checks[i].value + "";
+                }
+
+            }
+
+        }
+
+        function passValue() {
+            if ($('#cashCheck').is(':checked')) {
+                $('#cashBlock').show();
+            }
+            if ($('#goldCheck').is(':checked')) {
+                $('#goldBlock').show();
+            }
+            if ($('#silverCheck').is(':checked')) {
+                $('#silverBlock').show();
+            }
+            if ($('#pensionCheck').is(':checked')) {
+                $('#pensionBlock').show();
+            }
+            if ($('#debtCheck').is(':checked')) {
+                $('#debtBlock').show();
+            }
+            if ($('#shareCheck').is(':checked')) {
+                $('#shareBlock').show();
+            }
+            if ($('#businessCheck').is(':checked')) {
+                $('#businessBlock').show();
+            }
+            if ($('#pslCheck').is(':checked')) {
+                $('#pslBlock').show();
+            }
+             if ($('#bslCheck').is(':checked')) {
+                $('#bslBlock').show();
+            }
+
+            return false;
+        }
+
+        function Calculate() {
+            
+            var nValue = document.getElementById("nv").value;
+            var nv = parseFloat(nValue);
+            var nRate = document.getElementById("nr").value;
+            var nr = parseFloat(nRate);
+
+            var tbl = document.getElementById('dynamic_field');
+            var tbl1 = document.getElementById('dynamic_field1');
+            var tbl2 = document.getElementById('dynamic_field2');
+            var tbl3 = document.getElementById('dynamic_field3');
+            var tbl4 = document.getElementById('dynamic_field4');
+            var tbl5 = document.getElementById('dynamic_field5');
+            var tbl6 = document.getElementById('dynamic_field6');
+            var tbl7 = document.getElementById('dynamic_field7');
+            var tbl8 = document.getElementById('dynamic_field8');
+
+            var rCount = tbl.rows.length;
+            var rCount1 = tbl1.rows.length;
+            var rCount2 = tbl2.rows.length;
+            var rCount3 = tbl3.rows.length;
+            var rCount4 = tbl4.rows.length;
+            var rCount5 = tbl5.rows.length;
+            var rCount6 = tbl6.rows.length;
+            var rCount7 = tbl7.rows.length;
+            var rCount8 = tbl8.rows.length;
+
+            var sum = 0;
+            var sum1 = 0;  
+            var sum2 = 0;  
+            var sum3 = 0;  
+            var sum4 = 0;  
+            var sum5 = 0;  
+            var sum6 = 0; 
+            var sum7 = 0;
+            var sum8 = 0;  
+
+            if (rCount > 0) {
+                for (i = 0; i < rCount; i++) {
+                    var inputs = tbl.rows[i].cells[1].getElementsByTagName("input")[0].value;
+                    sum += parseFloat(inputs);
+                }
+            }
+            if (rCount1 > 0) {
+                for (i = 0; i < rCount1; i++) {
+                    var inputs = tbl1.rows[i].cells[1].getElementsByTagName("input")[0].value;
+                    sum1 += parseFloat(inputs);
+                }
+            }
+            if (rCount2 > 0) {
+                for (i = 0; i < rCount2; i++) {
+                    var inputs = tbl2.rows[i].cells[1].getElementsByTagName("input")[0].value;
+                    sum2 += parseFloat(inputs);
+                }
+            }
+            if (rCount3 > 0) {
+                for (i = 0; i < rCount3; i++) {
+                    var inputs = tbl3.rows[i].cells[1].getElementsByTagName("input")[0].value;
+                    sum3 += parseFloat(inputs);
+                }
+            }
+            if (rCount4 > 0) {
+                for (i = 0; i < rCount4; i++) {
+                    var inputs = tbl4.rows[i].cells[1].getElementsByTagName("input")[0].value;
+                    sum4 += parseFloat(inputs);
+                }
+            }
+            if (rCount5 > 0) {
+                for (i = 0; i < rCount5; i++) {
+                    var inputs = tbl5.rows[i].cells[1].getElementsByTagName("input")[0].value;
+                    sum5 += parseFloat(inputs);
+                }
+            }
+            if (rCount6 > 0) {
+                for (i = 0; i < rCount6; i++) {
+                    var inputs = tbl6.rows[i].cells[1].getElementsByTagName("input")[0].value;
+                    sum6 += parseFloat(inputs);
+                }
+            }
+            if (rCount7 > 0) {
+                for (i = 0; i < rCount7; i++) {
+                    var inputs = tbl7.rows[i].cells[1].getElementsByTagName("input")[0].value;
+                    sum7 += parseFloat(inputs);
+                }
+            }
+            if (rCount8 > 0) {
+                for (i = 0; i < rCount8; i++) {
+                    var inputs = tbl8.rows[i].cells[1].getElementsByTagName("input")[0].value;
+                    sum8 += parseFloat(inputs);
+                }
+            }
+            var ta = get(sum) + get(sum1) + get(sum2) + get(sum3) + get(sum4) + get(sum5) + get(sum6);
+            var tl = get(sum7) + get(sum8);
+            var nt = ta - tl;
+            
+            console.log(nt);
+            if (Number(nt) > Number(nv)) {
+                var zv = (nt * (nr / 100));
+                console.log();
+                document.getElementById("total").value = ta;
+                document.getElementById("totalLi").value = tl;
+                document.getElementById("netB1").value = ta - tl;
+                document.getElementById("total1").value = zv;
+            } else
+
+            {
+                document.getElementById("total").value = ta;
+                document.getElementById("totalLi").value = tl;
+                document.getElementById("netB1").value = ta - tl;
+                document.getElementById("nza").innerHTML = "NO ZAKAT PAYMENT REQUIRED !";
+            }
+        }
+
+        function get(elem)
+        {
+            var a = parseFloat(elem) || 0;
+            return a;
+        }
+
+        function ShowHideDiv() {
+            var chkYes = document.getElementById("chkYes");
+            var chkNo = document.getElementById("chkNo");
+            var dvCalAm = document.getElementById("dvCalAm");
+            var dvCalmN = document.getElementById("dvCalmN");
+            dvCalAm.style.display = chkYes.checked ? "block" : "none";
+            dvCalmN.style.display = chkNo.checked ? "block" : "none";
+        }
+
+        function MakePayment() {
+            var mp = $("#txtAmount").val();
+            console.log(mp);
+            window.location.href = '@Url.Action("PaymentNow","Transaction",new { a = "CC"})'.replace("CC", mp);
+        }
+        function MakePayment2() {
+            var mp = document.getElementById("total1").value;
+            console.log(mp);
+            window.location.href = '@Url.Action("PaymentNow","Transaction",new { a = "CC"})'.replace("CC", mp);
+        }
+    </script>
+
+}
+
+
+
+

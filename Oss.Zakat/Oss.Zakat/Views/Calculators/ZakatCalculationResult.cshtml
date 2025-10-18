@@ -1,0 +1,76 @@
+﻿@model Oss.Zakat.Models.ViewModels.CalculatorVM
+@*@{
+    ViewData["Title"] = "ZakatCalculate";
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+}*@
+@section Styles {
+    <style type="text/css">
+/*        .first {
+            width: 300px;
+            border: 15px solid green;
+            padding: 50px;
+            margin: 20px;
+        }*/
+        body{
+            background-color:rebeccapurple;
+        }
+        #container-border {
+            padding-top:10px;
+            padding-bottom:10px;
+            border-width: 1px;
+            border-color: black;
+            border-style: solid;
+        }
+    </style> 
+}
+
+
+
+<div class="row">
+
+    <div class="col-md-12" style="text-align:center;">
+        <div class="col-md-12">
+            <img style="text-align:center; width:100px;" src="~/images/3.png" />
+            <div>যাকাতের হিসাব</div>
+        </div>
+        <div class="col-md-12">
+            <section style="border:1px; padding-top:30px;">
+                <div id="container-border">
+                    <b>পরিশোধযোগ্য যাকাতের পরিমাণঃ  @Model.NisabValue টাকায়।</b>
+                </div>
+            </section>
+        </div>
+        <div class="col-md-12" style="padding-top:5px; padding-bottom:5px;">
+            <b>
+                মোট সম্পদ (টাকায়) @Model.TotalAsset <br />
+                মোট দায়/দেনা (টাকায়)  @Model.TotalLiabilities <br />
+                মোট যাকাতযোগ্য সম্পদ (টাকায়)  @Model.CalCulated_Amount
+            </b>
+        </div>
+        <div>
+            @if (Model.NisabValue != 0)
+            {
+                @*<button class="btn btn-primary" style="width:100%;" onclick="makePayment();">
+                <img style="width:2%" src="~/images/Pouch-512.png" />
+                আদায় করুন
+            </button>*@
+            <a href="https://czm-bd.org/pay_zakat/" class="btn btn-primary">
+                <img style="width:8%; height:20px;" src="~/images/bosta (2).png" />
+                আদায় করুন
+            </a>
+            }
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+            $(document).ready(function () {
+
+            });
+        function makePayment() {
+            console.log( @Model.NisabValue)
+            window.location.href = '@Url.Action("Payment", "Transaction")?a=' + @Model.NisabValue;
+        }
+    </script>
+}

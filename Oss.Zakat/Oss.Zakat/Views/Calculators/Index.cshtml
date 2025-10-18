@@ -1,0 +1,119 @@
+﻿@model IEnumerable<Oss.Zakat.Models.ViewModels.CalculatorVM>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h2>Index</h2>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Title)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FirstName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.LastName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IsCalculated)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CalCulated_Amount)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Cash)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Gold)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Silver)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Share)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Pension)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Debts)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BsAsset)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BLiabilities)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PLiabilities)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Title)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FirstName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.LastName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Email)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IsCalculated)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CalCulated_Amount)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Cash)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Gold)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Silver)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Share)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Pension)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Debts)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BsAsset)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BLiabilities)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PLiabilities)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,31 @@
+﻿@model Oss.Zakat.Models.ViewModels.CreateRoleVM
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h2>Create</h2>
+<div class="container">
+    <div class="row">
+        <div class="col-md-4">
+            <form asp-action="RoleCreate">
+                @Html.HiddenFor(model => model.Id);
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="form-group">
+                    <label asp-for="RoleName" class="control-label"></label>
+
+                    <input asp-for="RoleName" rows="10" cols="150" />
+                    <span asp-validation-for="RoleName" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <input type="submit" value="Create" class="btn btn-info" />
+                    <a asp-action="Index" asp-controller="Home" class="btn btn-warning"><i class="fa fa-arrow-circle-left"></i>Back</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <br />
+
+    <div class="form-group">
+        <a asp-action="RoleCreate" asp-controller="Administration" asp-route-roleId="@Model.Id" class="btn btn-block"><i class="fa fa-arrow-circle-right"></i>Edit User Role</a>
+    </div>
+</div>

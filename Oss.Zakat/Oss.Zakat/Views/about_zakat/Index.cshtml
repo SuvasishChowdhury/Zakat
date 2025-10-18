@@ -1,0 +1,108 @@
+﻿
+@model IEnumerable<Oss.Zakat.Models.Content.about_zakat>
+
+@{
+    ViewData["Title"] = "Index";
+}
+@*<br />*@
+@if (User.IsInRole("Admin"))
+{
+    <p style="text-align:right">
+        <a asp-action="Create" class="btn btn-sm btn-primary"><i class="fa fa-plus"></i>Create New</a>
+    </p>
+}
+
+
+
+@section Styles {
+    <style type="text/css">
+
+        .child1CZM {
+            /* width: 100%; */
+            font-size: 4vw;
+            padding: 2vw;
+            color: blue;
+        }
+
+        .rowCZM {
+            margin-right: .4vw;
+            margin-left: .4vw;
+        }
+    </style>
+}
+
+
+<div class="row rowCZM" style=" padding: 0px 0% 0% 1.5%">
+
+    <div class="col-sm-12 col-md-12 col-lg-12 " style="text-align:center;">
+        <img style="width:20% " src="~/images/CZM.png" />
+        <p class="boldp" style="color:#3b3d8e ;text-align:center"> <b> যাকাত সম্পর্কে</b></p>
+        <p style="text-align:justify">
+
+            ইসলামের পাঁচটি মৌলিক স্তম্ভের মধ্যে অন্যতম হচ্ছে যাকাত। যাকাত আদায় ও এর বণ্টন একদিকে
+            যেমন গুরুত্বপূর্ন বাধ্যতামূলক ইবাদাত, তেমনি তা সমাজ থেকে দারিদ্র্য দূর করে  ন্যায়
+            ভিত্তিক সমাজ প্রতিষ্ঠার কার্যকর একটি উপাদানও বটে। মহান আল্লাহ রাব্বুল আলামীন
+            মুসলমানদের জন্য যাকাত আদায় করা ফরজ বা অবশ্য পালনীয় কর্তব্য হিসেবে ঘোষণা করেছেন।
+
+        </p>
+    </div>
+    @{
+        var i = 1;
+    }
+    <div class="row col-sm-12 col-md-12 col-lg-12" style=" padding: 10px; ">
+        <div class="boshkeDetails" style="background-color:#c8ef96; padding:10px; border-radius: 25px;">
+            @foreach (var item in Model)
+            {
+
+                <div class="DetailsCategory" style="" data-toggle="collapse" href="#boshkeDetails-@i">
+                    <div class="text">
+                        <div class="iconPlus iconPlusGray child1CZM">
+                            <i class="fa fa-plus" id="icon"></i>&nbsp;&nbsp;&nbsp; @Html.DisplayFor(modelItem => item.Heading)
+                        </div>
+                    </div>
+                </div>
+                <div class="detailsBoshkeColapse collapse" id="boshkeDetails-@i">
+                    <div class="content-boshkeDetails">
+                        <p style="text-align:justify">
+                            @Html.Raw(item.About)
+                            @if (User.IsInRole("Admin"))
+                            {
+                            <p>
+                                <a asp-action="Edit" asp-route-id="@item.ID"><i class="fa fa-pencil"></i></a>
+                            </p>
+                            <p>
+                                <a asp-action="Delete" asp-route-id="@item.ID"><i class="fa fa-trash"></i></a>
+                            </p>
+                        }
+                            </p>
+                        </div>
+                    </div>
+                    i++;
+                }
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            if ($(".detailsBoshkeColapse").hasClass('in')) {
+                var icon = $(this)
+                icon.prev(".DetailsCategory").find('.iconPlus i').removeClass('fa-plus').addClass('fa-minus');
+            }
+
+            $('.DetailsCategory').click(function () {
+                if ($(this).next().hasClass('in')) {
+
+                    $(this).find('.text .iconPlus i').toggleClass('fa-plus').toggleClass('fa-minus');
+                    $(this).find('.text .iconPlus').toggleClass('iconPlusRed').toggleClass('iconPlusGray');
+
+                } else {
+                    $(this).find('.text .iconPlus i').toggleClass('fa-minus').toggleClass('fa-plus');
+                    $(this).find('.text .iconPlus').toggleClass('iconPlusGray').toggleClass('iconPlusRed');
+                }
+            });
+        });
+    </script>
+}
+

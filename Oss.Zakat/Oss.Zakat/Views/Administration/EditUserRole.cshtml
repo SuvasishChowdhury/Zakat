@@ -1,0 +1,32 @@
+﻿@model List<Oss.Zakat.Models.ViewModels.UserRoleVM>
+@{
+    ViewData["Title"] = "Edit User Role";
+    var roleId = ViewBag.RoleId;
+}
+
+<h2>Edit User Role = @ViewBag.RoleId</h2>
+<form method="post" asp-route-roleId="@roleId">
+    <div class="card">
+        <div class="card-header">
+            <h2>
+                Add or Delete this user from this role.
+            </h2>
+        </div>
+        <div class="card-body">
+            @for(int i = 0; i<Model.Count; i++)
+            {
+                <div class="form-check m-1">
+                    <input hidden asp-for="@Model[i].UserId" />
+                    <input hidden asp-for="@Model[i].UserName" />
+                    <input asp-for="@Model[i].IsSelected" class="form-check-input" />
+                    <label class="form-check-label" asp-for="@Model[i].IsSelected">@Model[i].UserName</label>
+                </div>
+            }
+        </div>
+        <div class="card-footer">
+            <input type="submit" value="Update" class="btn btn-primary" style="width:auto" />
+            @*<a asp-action="EditUserRole" asp-route-roleId="@roleId" class="btn btn-primary" style="width:auto;"></a>*@
+        </div>
+    </div>
+</form>
+

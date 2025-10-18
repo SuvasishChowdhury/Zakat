@@ -1,0 +1,97 @@
+﻿@model IEnumerable<Oss.Zakat.Models.Content.Contact>
+
+@{
+    ViewData["Title"] = "Index";
+    string collapsedBox = "";
+}
+
+
+
+@section Styles {
+    <style type="text/css">
+
+        .child1CZM {
+            /* width: 100%; */
+            font-size: 4vw;
+            padding: 2vw;
+            color: blue;
+        }
+
+        .rowCZM {
+            margin-right: .4vw;
+            margin-left: .4vw;
+        }
+
+        .boldp {
+            color: #3b3d8e;
+            text-align: center;
+        }
+
+        p:nth-child(3) {
+            /*background: red;*/
+            text-align: left;
+        }
+
+        img {
+            width: 40%
+        }
+    </style>
+}
+
+
+@if (User.IsInRole("Admin"))
+{
+    <p class="pull-right">
+        <a asp-action="Create" class="btn btn-sm btn-primary"><i class="fa fa-plus fa-plus-circle"></i>Create New</a>
+    </p>
+}
+
+<div class="row rowCZM" style=" padding: 0px 1.0% 0% 1.5%">
+    @{
+        var i = 1;
+    }
+    <div class="row" style="padding: 20px;">
+
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="text-align:center; background-color:#c8ef96 ; ">
+            @foreach (var item in Model)
+            {
+                <p style="text-align: justify;">
+                    @Html.Raw(item.ContactInfo)
+                </p>
+                if (User.IsInRole("Admin"))
+                {
+                    <p>
+                        <a asp-action="Edit" asp-route-id="@item.ID"><i class="fa fa-pencil"></i></a>
+                    </p>
+                    <p>
+                        <a asp-action="Delete" asp-route-id="@item.ID"><i class="fa fa-trash"></i></a>
+                    </p>
+                }
+            }
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            if ($(".detailsBoshkeColapse").hasClass('in')) {
+                var icon = $(this)
+                icon.prev(".DetailsCategory").find('.iconPlus i').removeClass('fa-plus').addClass('fa-minus');
+            }
+
+            $('.DetailsCategory').click(function () {
+                if ($(this).next().hasClass('in')) {
+
+                    $(this).find('.text .iconPlus i').toggleClass('fa-plus').toggleClass('fa-minus');
+                    $(this).find('.text .iconPlus').toggleClass('iconPlusRed').toggleClass('iconPlusGray');
+
+                } else {
+                    $(this).find('.text .iconPlus i').toggleClass('fa-minus').toggleClass('fa-plus');
+                    $(this).find('.text .iconPlus').toggleClass('iconPlusGray').toggleClass('iconPlusRed');
+                }
+            });
+        });
+    </script>
+}
+

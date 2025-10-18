@@ -1,0 +1,81 @@
+﻿
+@model IEnumerable<Oss.Zakat.Models.Content.Hadith_Class>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h2 class="text-center" style="color:#ff6a00">About Hadith</h2>
+@*<br />*@
+@if (User.IsInRole("Admin"))
+{
+    <p style="text-align:right">
+        <a asp-action="Create" class="btn btn-sm btn-primary"><i class="fa fa-plus"></i>Create New</a>
+    </p>
+}
+<table class="table table-bordered">
+    <thead>
+        <tr>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    <div class="box-danger">
+                        <!-- /.box-header -->
+                        <div class="box-body">
+                            <div class="col-md-12">
+                                <div class="col-md-12">
+                                    <div class="box box-success box-solid">
+                                        <div class="box-header with-border">
+                                            <h3 class="box-title" style="text-align:left">
+
+                                                @Html.Raw(item.Heading)
+                                            </h3>
+
+                                            <div class="box-tools pull-right">
+                                            </div>
+                                            <!-- /.box-tools -->
+                                        </div>
+                                        <!-- /.box-header -->
+                                        <div class="box-body">
+                                            <div class="row">
+                                                <div class="col-md-12">
+
+                                                    @Html.DisplayFor(modelItem => item.Hadith)
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <!-- /.box-body -->
+                                    </div>
+                                </div>
+                            </div>
+                            <br />
+                            <!--Body Will by Start Here-->
+                        </div>
+                    </div>
+                </td>
+
+                <td>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <p>
+                            <a asp-action="Edit" asp-route-id="@item.ID"><i class="fa fa-pencil"></i></a>
+
+                            <a asp-action="Delete" asp-route-id="@item.ID"><i class="fa fa-trash"></i></a>
+                        </p>
+                    }
+
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+

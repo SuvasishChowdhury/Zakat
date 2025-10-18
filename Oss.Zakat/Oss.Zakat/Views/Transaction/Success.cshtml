@@ -1,0 +1,103 @@
+﻿@model Oss.Zakat.Models.ViewModels.SSLCommerzValidatorResponseVM
+@{
+    ViewData["Title"] = "Success";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <style>
+        table {
+            border-collapse: collapse;
+        }
+
+        table, td, th {
+            border: 1px solid black;
+        }
+        @@media print {
+            .trclass {
+                background-color: #C0C0C0 !important;
+                -webkit-print-color-adjust: exact;
+                line-height: 20px
+            }
+
+            #print, #print * {
+                display: none !important;
+            }
+        }
+    </style>
+    <script>
+        function printDiv() {
+            window.print();
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css">
+</head>
+<body style=" background-color: #525659;">
+    <span id="print" style="float: right; position: fixed;right: 0; vertical-align: top; display: inline-block;" onclick="printDiv()" class="btn btn-primary" hidden-print>
+        Print
+    </span>
+    <div id="page">
+        <div style="min-height: 900px;">
+            <div class="container">
+                <div class="jumbotron">
+                    <div class="row text-center">
+                        <div class="col-sm-6 col-sm-offset-3 success">
+                            <br><br> <h2 style="color:#0fad00">@Model.Message</h2>
+                            @*<img src="http://osmhotels.com//assets/check-true.jpg">*@
+                        </div>
+                    </div>
+                </div>
+                @if (Model != null)
+                {
+
+                    <div class="row text-center">
+                        <div class="col-sm-6 col-sm-offset-3">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Transaction ID</th>
+                                        <th>@Model.tran_id</th>
+                                        <th>Transaction Date</th>
+                                        <th>@Model.tran_date</th>
+                                    </tr>
+                                    <tr>
+                                        <th>Bank Transaction ID</th>
+                                        <th colspan="3">@Model.bank_tran_id</th>
+                                    </tr>
+                                    <tr>
+                                        <th>Card Issuer</th>
+                                        <th>@Model.card_issuer</th>
+                                        <th>Card Type</th>
+                                        <th>@Model.card_type</th>
+                                    </tr>
+                                    <tr>
+                                        <th>Card No</th>
+                                        <th colspan="3">@Model.card_no</th>
+                                    </tr>
+                                    <tr>
+                                        <th>Amount</th>
+                                        <th>@Model.amount</th>
+                                        <th>Currency</th>
+                                        <th>@Model.currency</th>
+                                    </tr>
+                                    <tr>
+                                        <th colspan="2">Status</th>
+                                        <th colspan="2">@Model.status</th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
+
+
+

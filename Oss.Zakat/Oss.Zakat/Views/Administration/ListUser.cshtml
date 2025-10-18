@@ -1,0 +1,74 @@
+﻿@model IEnumerable<Oss.Zakat.Models.Entity.ApplicationUser>
+@{
+    ViewData["Title"] = "ListUser";
+}
+
+
+@if (Model.Any())
+{
+    <a class="btn btn-primary" asp-controller="Administration" asp-action="AddUser">Add New User</a>
+
+
+    <div class="row">
+        <div class="box">
+            <div class="box-danger">
+                <div class="box-header bg-success">
+                    <h3>
+                        User List
+                    </h3>
+                </div>
+                <!-- /.box-header -->
+                <div class="box-body">
+                    <!--Body Will by Start Here-->
+
+                    <div class="table-responsive">
+                        <table id="tableX" class="table table-striped text-nowrap">
+                            <thead>
+                                <tr>
+                                    <th>S/L</th>
+                                    <th>User ID</th>
+
+                                    <th>Name</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{ int sl = 1;}
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>@(sl++)</td>
+                                        <td>@item.Id</td>
+
+                                        <td>@item.UserName</td>
+                                        <td>
+
+                                            <a asp-action="AddUser" asp-controller="Administration" asp-route-userId="@item.Id" class="btn btn-danger">Edit</a>
+                                            <a asp-action="DeleteUser" asp-controller="Administration" asp-route-userId="@item.Id" class="btn btn-danger">Delete</a>
+                                        </td>
+                                    </tr>
+                                }
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="box-footer">
+                </div>
+            </div>
+        </div>
+    </div>
+
+}
+else
+{
+    <div class="card">
+        <div class="card-header">No user created yet!</div>
+        <div class="card-body">
+            <h5 class="card-title">Use the button bellow to create a user</h5>
+            <a class="btn btn-primary" asp-controller="Account" asp-action="Register">Add New User</a>
+        </div>
+        <div class="card-footer"></div>
+    </div>
+}
+

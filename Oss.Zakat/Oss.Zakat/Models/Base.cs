@@ -1,0 +1,124 @@
+﻿using Oss.Zakat.Data;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
+using System.Reflection;
+using System.Threading.Tasks;
+
+namespace Oss.Zakat.Models
+{
+    public static class Base
+    {
+        public static string GetEnumDescription(Enum en)
+
+        {
+
+            Type type = en.GetType();
+
+            MemberInfo[] memInfo = type.GetMember(en.ToString());
+
+            if (memInfo != null && memInfo.Length > 0)
+
+            {
+
+                object[] attrs = memInfo[0].GetCustomAttributes(typeof(DescriptionAttribute),
+                                                                false);
+
+                if (attrs != null && attrs.Length > 0)
+
+                    return ((DescriptionAttribute)attrs[0]).Description;
+
+            }
+
+            return en.ToString();
+
+        }
+
+        public static List<object> GetEnumList<T>()
+        {
+            var list = new List<object>();
+
+            foreach (var item in Enum.GetValues(typeof(T)))
+            {
+                list.Add(new { Value = (int)item, Text = GetEnumDescription((Enum)Enum.Parse(typeof(T), item.ToString())) });
+            }
+
+            return list;
+        }
+
+        internal static string GetEnumDescription(int preferredType)
+        {
+            throw new NotImplementedException();
+        }
+    }
+    public enum EnumMemberType
+    {
+        Individual = 1,
+        Organization
+    }
+    /*
+     (Fakir) The poor who have no or low income
+            (Miskin) The needy who do not have a day’s food
+            (Amil) Those employed to distribute Zakat
+            (Riqab) Anyone in slavery or captivity
+            (Gharmin) Anyone in unmanageable debt
+            (Fisabillillah) Anyone who fights for Allah (SWT)
+            (Ibnus Sabil) To assist stranded or struggling travellers
+            (Muallaf) Those new to the Muslim faith or friends of the Muslim community 
+     */
+    public enum EnumRecepientType
+    {
+        //[Description("All")]
+        //All = 1,
+        //Fakir,
+        //Miskin,
+        //Amil,
+        //Riqab,
+        //Gharmin,
+        //Fisabillillah,
+        //[Description("Ibnus Sabil")]
+        //IbnusSabil,
+        //Muallaf,
+        //Any
+        All = 1,
+        JEEBIKA,
+        MUDAREEB,
+        GENIUS,
+        FERDOUSI,
+        GULBAGICHA,
+        INSANIAT,
+        DAWAH,
+        [Description("NAIPUNNA BIKASH")]
+        NAIPUNNABIKASH,
+        ANY
+    }
+    public enum EnumPaymentMethod
+    {
+        Cash = 1,
+        Card,
+        BKash,
+        Cheque
+    }
+    public enum EnumCurrency
+    {
+        BDT = 1,
+        USD,
+        GBP,
+        EUR,
+        AUD
+    }
+
+    public enum EnumUserType
+    {
+        SuperAdmin = 1,
+        Admin,
+        User,
+        Visitor
+    }
+
+    public abstract class BaseService
+    {
+        public ApplicationDbContext _db { get; set; }
+    }
+}

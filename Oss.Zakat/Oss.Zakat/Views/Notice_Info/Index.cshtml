@@ -1,0 +1,57 @@
+﻿@model IEnumerable<Oss.Zakat.Models.Content.Notice_Info>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+
+@if (User.IsInRole("Admin")) 
+{
+    <p>
+        <b>
+            <a asp-action="Create" class="btn btn-success"><i class="fa fa-plus"></i></a>
+        </b>
+       
+    </p>
+}
+
+
+<table class="table">
+    <thead>
+        <tr>
+            <th style="color:#0026ff">
+                @Html.DisplayNameFor(model => model.Date)
+            </th>
+            <th style="color:#0026ff">
+                @Html.DisplayNameFor(model => model.Notice)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Date)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Notice)
+            </td>
+            <td>
+
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <p>
+                        <a asp-action="Edit" asp-route-id="@item.ID"><i class="fa fa-pencil"></i></a>
+                    </p>
+                    <p>
+                        <a asp-action="Delete" asp-route-id="@item.ID"><i class="fa fa-trash"></i></a>
+                    </p>
+                }
+
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

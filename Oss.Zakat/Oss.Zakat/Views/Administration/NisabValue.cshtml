@@ -1,0 +1,74 @@
+﻿@model Oss.Zakat.Models.ViewModels.NisabValueVM
+@{
+    ViewData["Title"] = "Create";
+}
+
+
+<h4>Nisab Value</h4>
+<hr />
+<div class="row">
+    <div class="col-md-12">
+        <form asp-action="NisabValue">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            @Html.HiddenFor(model => model.ID)
+            <div class="form-group">
+                <label asp-for="NisabAmount" class="control-label"></label>
+                <input asp-for="NisabAmount" id="NisabAmount"/>
+
+                <span asp-validation-for="NisabAmount" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" style="color:#00ff21" id="Create" />
+                <a asp-action="Index" class="btn btn-danger" style="color:#ffd800">Cancel</a>
+            </div>
+        </form>
+    </div>
+    <div class="col-md-12">
+
+        <table class="table table-responsive">
+            <thead>
+                <tr>
+                    <th hidden>ID</th>
+                    <th>
+                        Name
+                    </th>
+                    <th>
+                        Value
+                    </th>
+                    <th>
+                        Action
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+
+                @foreach (var i in Model.Datalist)
+                {
+                    <tr>
+                        <td hidden>@i.ID</td>
+                        <td>Nisab Value</td>
+                        <td>@i.NisabAmount</td>
+                        <td>
+                            <a class="btn btn-xs btn-warning" onclick="getNisabValue(@i.ID)"><i class="glyphicon glyphicon-edit"></i></a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+<script>
+    function getNisabValue(ID) {
+        console.log(ID);
+        $.get("GetNisabValueInfo", { id: ID }, function (data) {
+            console.log(data);
+            document.getElementById("ID").value = data.id;
+            document.getElementById("NisabAmount").value = data.amount;
+            document.getElementById("Create").value = "Update";
+        })
+    }
+</script>
+}

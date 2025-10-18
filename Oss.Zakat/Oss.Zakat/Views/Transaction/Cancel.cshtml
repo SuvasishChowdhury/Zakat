@@ -1,0 +1,68 @@
+﻿@model Oss.Zakat.Models.ViewModels.SSLCommerzValidatorResponseVM
+@{
+    ViewData["Title"] = "Cancel";
+}
+
+
+
+<div class="container">
+    <div class="jumbotron">
+        <div class="row text-center">
+            <div class="col-sm-6 col-sm-offset-3 success">
+                <br><br> <h2 style="color:red">Cancel</h2>
+                <br><br> <h2 style="color:#0fad00">@Model.Message</h2>
+                @*<img src="http://osmhotels.com//assets/check-true.jpg">*@
+            </div>
+        </div>
+    </div>
+    @*@if (Model != null)
+    {
+        <div class="jumbotron">
+            <div class="row text-center">
+                <div class="col-sm-6 col-sm-offset-3">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>@Model.tran_id</th>
+                            </tr>
+                            <tr>
+                                <th>Transaction Date</th>
+                                <th>@Model.tran_date</th>
+                            </tr>
+                            <tr>
+                                <th>Bank Transaction ID</th>
+                                <th>@Model.bank_tran_id</th>
+                            </tr>
+                            <tr>
+                                <th>Card No</th>
+                                <th>@Model.card_no</th>
+                            </tr>
+                            <tr>
+                                <th>Card Type</th>
+                                <th>@Model.card_type</th>
+                            </tr>
+                            <tr>
+                                <th>Card Issuer</th>
+                                <th>@Model.card_issuer</th>
+                            </tr>
+                            <tr>
+                                <th>Amount</th>
+                                <th>@Model.amount</th>
+                            </tr>
+                            <tr>
+                                <th>Currency</th>
+                                <th>@Model.currency</th>
+                            </tr>
+                            <tr>
+                                <th>Status</th>
+                                <th>@Model.status</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }*@
+</div>
+

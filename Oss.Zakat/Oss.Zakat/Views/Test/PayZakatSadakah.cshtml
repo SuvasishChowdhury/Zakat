@@ -1,0 +1,214 @@
+﻿
+@{
+    ViewData["Title"] = "PayZakatSadakah";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@section Styles {
+    <style type="text/css">
+        /*  .skin-blue .main-header .navbar {
+            background-color: #0f1176;
+        }*/
+        ::-webkit-input-placeholder { /* Chrome/Opera/Safari */
+            color: blue;
+        }
+
+        ::-moz-placeholder { /* Firefox 19+ */
+            color: blue;
+        }
+
+        :-ms-input-placeholder { /* IE 10+ */
+            color: blue;
+        }
+
+        :-moz-placeholder { /* Firefox 18- */
+            color: blue;
+        }
+
+        .box {
+            /*  position: absolute;*/
+            position: relative;
+            width: 90%;
+            font-size: 2.2vw;
+            text-align: center;
+            background: none !important;
+            border-top: none !important;
+            box-shadow: none !important;
+            /*         overflow-wrap: break-word;*/
+            /*  word-wrap: break-word;*/
+        }
+
+
+
+        .child1 {
+            width: 40%;
+            background-color: #c8ef96;
+            color: blue;
+            padding: 10px;
+            border-radius: 15px 15px 15px 15px;
+            text-align: center;
+            white-space: normal;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            border: 2px solid #b0c686;
+        }
+
+
+
+        input[type="radio"] {
+            -ms-transform: scale(1.5); /* IE 9 */
+            -webkit-transform: scale(1.5); /* Chrome, Safari, Opera */
+            transform: scale(1.5);
+        }
+
+        .tdclass {
+            width: 50%;
+            padding: 1px;
+            text-align: justify;
+            border: 3px solid #b0c686;
+        }
+
+        .tdpclass {
+            text-align: justify;
+            font-size: 1.5vw;
+            /* border-right: 2px solid; */
+            padding: 5vw;
+            line-height: 1.8;
+        }
+
+        .table {
+            border: 3px solid #b0c686;
+            background-color: #c8ef96;
+            width: 100%
+        }
+
+        .table-bordered > tbody > tr > td, .table-bordered > tfoot > tr > td {
+            border: 4px solid #b0c686;
+        }
+    </style> }
+
+<div>
+    <div class="row rowPadding">
+        <div style="font-weight: bold">
+            <h1 style="color:blue;text-align:center; font-size:3.5vw "> যাকাত/সাদাকাহ প্রদান </h1>
+            <p style="text-align:center; font-size:1.7vw">
+                ডেবিট কার্ড/ক্রেডিট কার্ড/ মোবাইল মানি ব্যবহার করে যাকাত/সাদাকাহ প্রদান করুন
+            </p>
+
+            @*<p style="text-align:left; font-size:1.7vw;padding-left:5%"><i class="glyphicon glyphicon-folder-close"></i> সম্পদ </p>
+                <p style="text-align:center; font-size:1.7vw;">ব্যাংক জমা,নগদ টাকা, স্বর্ণ রৌপ্য এবং অন্যান্য সম্পত্তি সম্পদ হিসেবে গন্য হবে। </p>
+                <p style="text-align:left; font-size:1.7vw;padding-left:5%"> স্বর্ণ ও রৌপ্যের যাকাত(বিক্রয়মূল্য) </p>*@
+
+        </div>
+    </div>
+    <div class="row" style="margin-left:4%">
+        <form asp-action="PayZakatSadakah" asp-controller="Test" method="post">
+            <div class="box ">
+                <input type="text" class="child1" name="Amount" placeholder="পরিমাণ টাকা " />
+                <input type="text" class="child1" name="Name" placeholder="নাম " />
+
+            </div>
+
+            <div class="box">
+                <input type="text" class="child1" name="Mobile" placeholder="মোবাইল নাম্বার " />
+                <input type="text" class="child1" name="Email" placeholder="ইমেইল (ঐচ্ছিক) " />
+            </div>
+            <div class="box ">
+                <div class="row">
+                    <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+                        <p style="text-align:center; font-size:1.7vw">
+                            আপনার অনুদানের ধরন নির্বাচন করুন  &nbsp; &nbsp; &nbsp; &nbsp;
+
+                        </p>
+                    </div>
+                    @*<div class="col-xs-1 col-sm-1 col-md-1 col-lg-1 form-group">*@
+                    <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3">
+                        <input type="radio" style="font-size:1.7vw" group="zakat" name="Zakat" value="true" /> &nbsp; যাকাত
+                    </div>
+
+                    <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3">
+                        <input type="radio" style="font-size:1.7vw" group="zakat" name="" /> &nbsp; সাদাকাহ
+
+                    </div>
+                </div>
+
+
+            </div>
+            <div class="box">
+                <div class="row">
+
+
+                    <p style="text-align:center; font-size:1.7vw">
+                        <input type="checkbox" style="font-size:1.7vw" group="" name="Condition" /> &nbsp;   আমাদের শর্তাবলী ও ফেরত নীতির সাথে একমত পোষণ করতে টিক মার্ক দিয়ে প্রদান করুন।
+
+                    </p>
+
+                </div>
+            </div>
+            <div class="box">
+                <div class="row">
+
+                    <button type="submit" style="text-align:center;width:100%; border: 4px solid #b0c686;   background-color: #c8ef96;color:blue; font-size:1.7vw"> প্রদান করুন </button>
+
+                </div>
+                @*<div class="row">
+
+                    @Html.ActionLink("Pay", "PaymentNow", "Transaction",
+new
+{
+    a = 0,
+    Name = "Kazi",
+    Amount = 40000,
+    Mobile = @ViewBag.Breed,
+    System = ViewBag.sys
+}, null)
+
+                </div>*@
+            </div>
+        </form>
+        <div class="box">
+            <div class="row">
+                @*   <table class="table table-bordered" style="background-color:#c8ef96; border:2px solid black;width:100%">*@
+                <table class="table table-bordered" style="">
+                    <tr>
+                        <td class="tdclass col-xs-6 col-sm-6 col-lg-6 col-md-6">
+                            <p class="tdpclass" style="">
+                                আমাদের ব্যংক এক্যাউন্টে সরাসরি প্রদান করুন  <br /><br />
+                                নামঃ  সেন্টার ফর যাকাত ম্যানেজমেন্ট <br />
+                                <br />
+                                এক্যাউন্ট নংঃ ০৩৯ ১২১ ০০০ ১৭৫৬৮ <br />
+                                এক্যাউন্টের ধরনঃ সেভিংস (এসবি)<br />
+                                এক্সপোর্ট ইমপোর্ট (এক্সিম) ব্যাংক অব <br /> বাংলাদেশ লিমিটেড  &nbsp; &nbsp; &nbsp; &nbsp;
+                                <br />
+                                রাউটিং নাম্বারঃ ১০০২৭২৬৯১ <br />
+                                সুইফট কোডঃ ইএক্সবিকেবিডিডিএইচ০০৩৯ <br />
+                                হেড অফিস কর্পোরেট ব্রাঞ্চ  <br />
+                                গুলশান-০১,ঢাকা <br />
+                            </p>
+                        </td>
+                        <td class="tdclass col-xs-6 col-sm-6 col-lg-6 col-md-6">
+                            <p class="tdpclass">
+                                মোবাইলের মাধ্যমে প্রদান করতে <br />   <br />   <br /> &nbsp;   <br /> &nbsp;   <br /> &nbsp;
+                                বিকাশঃ ০১৭২৯ ২৯৬ ২৯৬ <br />
+                                (মার্চেন্ট এক্যাউন্ট নির্বাচন করুন)
+                                <br />
+                                নগদঃ ০১৭২৯ ২৯৬ ২৯৬ <br />
+                                (মার্চেন্ট এক্যাউন্ট নির্বাচন করুন)
+                                <br />
+                                রকেটঃ ০১৭২৯ ২৯৬ ২৯৬ <br />
+                                (মার্চেন্ট এক্যাউন্ট নির্বাচন করুন)
+                                <br /> &nbsp;   <br /> &nbsp;   <br /> &nbsp;   <br /> &nbsp;   <br /> &nbsp;
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+
+            </div>
+        </div>
+
+    </div>
+    <div class="row  ">
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="background: blue; color: white; text-align: center;">
+            <p>যাকাত / সাদাকাহ প্রদান </p>
+        </div>
+    </div>
+</div>

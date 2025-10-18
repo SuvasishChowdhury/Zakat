@@ -1,0 +1,73 @@
+﻿@*@model Oss.Zakat.Models.ViewModels.PreferredTypeReportVM*@
+@{
+    ViewData["Title"] = "ExpenseReportIndividualDetails";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="col-lg-12 col-md-12 col-sm-12">
+    <div class="row">
+        <div class="box">
+            <div class="box-danger">
+                <div class="box-header bg-success">
+                    <h3>
+                        Preferred Type Wise Report:
+                    </h3>
+                </div>
+                <!-- /.box-header -->
+                <div class="box-body">
+                    <!--Body Will by Start Here-->
+                    <div class="form-group col-md-4">
+                        <select class="form-control" autocomplete="off">
+                            <option value="-1">--Select Preferred Types--</option>
+                            <option value="1">Fakir</option>
+                            <option value="2">Miskin</option>
+                            <option value="3">Amil</option>
+                            <option value="4">Riqab</option>
+                            <option value="5">Gharmin</option>
+                            <option value="6">Fisabillillah</option>
+                            <option value="7">Ibnus Sabil</option>
+                            <option value="8">Muallaf</option>
+                        </select>
+                        @*(Fakir) The poor who have no or low income
+        (Miskin) The needy who do not have a day’s food
+        (Amil) Those employed to distribute Zakat
+        (Riqab) Anyone in slavery or captivity
+        (Gharmin) Anyone in unmanageable debt
+        (Fisabillillah) Anyone who fights for Allah (SWT)
+        (Ibnus Sabil) To assist stranded or struggling travellers
+        (Muallaf) Those new to the Muslim faith or friends of the Muslim community*@
+                    </div>
+
+                    <div class="table-responsive col-md-12">
+                        <table id="tableX" class="table table-striped">
+                            <thead>
+                                <tr class="bg-blueberry white" style="background-image: none;">
+                                    @*<th class="text-center">Id</th>*@
+                                    <th class="text-center" style="width: 250px">Preferred Type</th>
+                                    <th class="text-center">Received</th>
+                                    <th class="text-center">Expense</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @*<tr>
+                                    <th class="bg-carbon white" colspan="6" style="color:green">@ViewBag.Org</th>
+                                </tr>*@
+                                @*@foreach (var p in Model.PayPreferredTypeReports)
+                                {
+                                    <tr>
+                                        
+                                        <td class="text-center">@p.PreferredTypes</td>
+                                        <td class="text-center">@p.ReceivedAmount</td>
+                                        <td class="text-center">@p.ExpenseAmount</td>
+                                    </tr>
+                                }*@
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="box-footer">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,195 @@
+﻿@model Oss.Zakat.Models.ViewModels.RegisterVM
+@{
+    ViewData["Title"] = "Register";
+    Layout = "~/Views/Shared/_LoginLayout.cshtml";
+}
+
+<style>
+
+    .register-page {
+        width: 360px;
+        padding: 8% 0 0;
+        margin: auto;
+    }
+
+    .form {
+        position: relative;
+        z-index: 1;
+        background: #FFFFFF;
+        max-width: 360px;
+        margin: 0 auto 100px;
+        padding: 45px;
+        text-align: center;
+        box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.2), 0 5px 5px 0 rgba(0, 0, 0, 0.24);
+    }
+
+        .form label {
+            float: left;
+        }
+
+        .form input {
+            font-family: "Roboto", sans-serif;
+            outline: 0;
+            background: #f2f2f2;
+            width: 100%;
+            border: 0;
+            margin: 0 0 15px;
+            padding: 15px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        .form button {
+            font-family: "Roboto", sans-serif;
+            text-transform: uppercase;
+            outline: 0;
+            background: #4CAF50;
+            width: 100%;
+            border: 0;
+            padding: 15px;
+            color: #FFFFFF;
+            font-size: 14px;
+            -webkit-transition: all 0.3 ease;
+            transition: all 0.3 ease;
+            cursor: pointer;
+        }
+
+            .form button:hover, .form button:active, .form button:focus {
+                background: #43A047;
+            }
+
+        .form .message {
+            margin: 15px 0 0;
+            color: #b3b3b3;
+            font-size: 12px;
+        }
+
+            .form .message a {
+                color: #4CAF50;
+                text-decoration: none;
+            }
+
+        .form .register-form {
+            display: none;
+        }
+
+
+    body {
+        background: #76b852; /* fallback for old browsers */
+        background: -webkit-linear-gradient(right, #76b852, #8DC26F);
+        background: -moz-linear-gradient(right, #76b852, #8DC26F);
+        background: -o-linear-gradient(right, #76b852, #8DC26F);
+        background: linear-gradient(to left, #76b852, #8DC26F);
+        font-family: "Roboto", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+</style>
+
+<div class="register-page">
+    <div class="form">
+        <img src="~/images/zakat-yellow.png" style="text-align: center;" width="85" height="85" />
+        <form asp-action="Register" asp-controller="Account" asp-antiforgery="true" role="form" method="post">
+            <h4 class="text-info"><b>Register Here</b></h4>
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <fieldset>
+                <legend><i class="fa fa-user-plus" aria-hidden="true"></i></legend>
+                <div class="form-group col-md-12">
+
+                    @*@Html.LabelFor(model => model.Name, htmlAttributes: new { @class = "col-form-label" })*@
+                    @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control form form-input", @autocomplete = "off", @placeholder = "Name" } })
+                    @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+
+                </div>
+                <div class="form-group col-md-12">
+
+
+                    @*@Html.LabelFor(model => model.OrganisationName, htmlAttributes: new { @class = "col-form-label" })*@
+                    @Html.EditorFor(model => model.OrganisationName, new { htmlAttributes = new { @class = "form-control  form form-input", @autocomplete = "off", @placeholder = "Organization Name" } })
+                    @Html.ValidationMessageFor(model => model.OrganisationName, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group col-md-12">
+
+
+                    @*@Html.LabelFor(model => model.Phone, htmlAttributes: new { @class = "col-form-label" })*@
+                    @Html.EditorFor(model => model.Phone, new { htmlAttributes = new { @class = "form-control form form-input",  @autocomplete = "off", @placeholder = "Phone" } })
+                    @Html.ValidationMessageFor(model => model.Phone, "", new { @class = "text-danger" })
+
+                </div>
+                <div class="form-group col-md-12">
+
+
+                    @*@Html.LabelFor(model => model.Email, htmlAttributes: new { @class = "col-form-label" })*@
+                    @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control form form-input", @autocomplete = "off", @type = "email", @placeholder = "Email" } })
+                    @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+
+                </div>
+                <div class="form-group col-md-12">
+
+
+                    @*@Html.LabelFor(model => model.Address, htmlAttributes: new { @class = "col-form-label" })*@
+                    @Html.EditorFor(model => model.Address, new { htmlAttributes = new { @class = "form-control form form-input", @autocomplete = "off", @placeholder = "Address" } })
+                    @Html.ValidationMessageFor(model => model.Address, "", new { @class = "text-danger" })
+
+                </div>                
+                <div class="form-group col-md-12">
+
+
+                    @*@Html.LabelFor(model => model.City, htmlAttributes: new { @class = "col-form-label" })*@
+                    @Html.EditorFor(model => model.City, new { htmlAttributes = new { @class = "form-control form form-input", @autocomplete = "off", @placeholder = "City" } })
+                    @Html.ValidationMessageFor(model => model.City, "", new { @class = "text-danger" })
+
+                </div>                
+                <div class="form-group col-md-12">
+
+
+                    @*@Html.LabelFor(model => model.PostCode, htmlAttributes: new { @class = "col-form-label" })*@
+                    @Html.EditorFor(model => model.PostCode, new { htmlAttributes = new { @class = "form-control form form-input", @autocomplete = "off", @placeholder = "Post Code" } })
+                    @Html.ValidationMessageFor(model => model.PostCode, "", new { @class = "text-danger" })
+
+                </div>                
+                <div class="form-group col-md-12">
+
+
+                    @*@Html.LabelFor(model => model.Country, htmlAttributes: new { @class = "col-form-label" })*@
+                    @Html.EditorFor(model => model.Country, new { htmlAttributes = new { @class = "form-control form form-input", @autocomplete = "off", @placeholder = "Country" } })
+                    @Html.ValidationMessageFor(model => model.Country, "", new { @class = "text-danger" })
+
+                </div>
+
+                <div class="form-group col-md-12">
+
+
+                    @*@Html.LabelFor(model => model.Password, htmlAttributes: new { @class = "col-form-label" })*@
+                    @Html.EditorFor(model => model.Password, new { htmlAttributes = new { @class = "form-control form form-input", @autocomplete = "new-password", @type = "password", @placeholder = "Type Password" } })
+                    @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+
+                </div>
+                <div class="form-group col-md-12">
+                    @*@Html.LabelFor(model => model.ConfirmPassword, htmlAttributes: new { @class = "col-form-label" })*@
+                    @Html.EditorFor(model => model.ConfirmPassword, new { htmlAttributes = new { @class = "form-control form form-input", @autocomplete = "new-password", @type = "password", @placeholder = "Re-Type Password" } })
+                    @Html.ValidationMessageFor(model => model.ConfirmPassword, "", new { @class = "text-danger" })
+                </div>
+                <div class="form-group">
+                    <button type="submit" value="Register" class="submit btn btn-primary">Register</button>
+                </div>
+            </fieldset>
+        </form>
+
+    </div>
+</div>
+
+
+@section scripts {
+
+    <script type="text/javascript">
+        $('.message a').click(function () {
+            $('form').animate({ height: "toggle", opacity: "toggle" }, "slow");
+            $('form').text("Not created yet!");
+        });
+    </script>
+
+
+}
+

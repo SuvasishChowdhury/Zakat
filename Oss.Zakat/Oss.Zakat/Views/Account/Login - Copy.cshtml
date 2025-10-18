@@ -1,0 +1,142 @@
+﻿@model Oss.Zakat.Models.ViewModels.LoginVM
+@{
+    ViewData["Title"] = "Login";
+    Layout = "~/Views/Shared/_LoginLayout.cshtml";
+}
+
+
+
+<style>
+    .form {
+        position: relative;
+        z-index: 1;
+        background: #FFFFFF;
+        max-width: 360px;
+        margin: 0 auto 100px;
+        padding: 45px;
+        text-align: center;
+        box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.2), 0 5px 5px 0 rgba(0, 0, 0, 0.24);
+    }
+
+        .form input {
+            font-family: "Roboto", sans-serif;
+            outline: 0;
+            background: #f2f2f2;
+            width: 100%;
+            border: 0;
+            margin: 0 0 15px;
+            padding: 15px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        .form button {
+            font-family: "Roboto", sans-serif;
+            text-transform: uppercase;
+            outline: 0;
+            background: #4CAF50;
+            width: 100%;
+            border: 0;
+            padding: 15px;
+            color: #FFFFFF;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+            .form button:hover, .form button:active, .form button:focus {
+                background: #43A047;
+            }
+
+        .form .message {
+            margin: 15px 0 0;
+            color: #b3b3b3;
+            font-size: 12px;
+        }
+
+            .form .message a {
+                color: #4CAF50;
+                text-decoration: none;
+            }
+
+        .form .register-form {
+            display: none;
+        }
+
+
+    body {
+        background: #76b852; /* fallback for old browsers */
+        background: -webkit-linear-gradient(right, #76b852, #8DC26F);
+        background: -moz-linear-gradient(right, #76b852, #8DC26F);
+        background: -o-linear-gradient(right, #76b852, #8DC26F);
+        background: linear-gradient(to left, #76b852, #8DC26F);
+        font-family: "Roboto", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+</style>
+<div class="login-page">
+    <div class="form">
+        <img src="~/images/zakat-yellow.png" style="text-align: center;" width="85" height="85" />
+        <form asp-action="login" method="post">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <br /><br />
+            <div class="form-group">
+                <input type="text" asp-for="UserName" class="form-control form form-input" id="userName" name="UserName" placeholder="Enter user name" autocomplete="off">
+                <span asp-validation-for="UserName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="password" asp-for="Password" class="form-control form form-input" name="Password" id="password" placeholder="Password">
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RememberMe"></label>
+                @Html.CheckBoxFor(m => m.RememberMe)
+            </div>
+            <button type="submit" class="btn btn-primary form form-button">Login</button>
+            <div>
+                <div class="col-md-6">
+                    <p class="message">Forgot Password? <a asp-action="ForgotPassword">Forgot Password</a></p>
+                </div>
+                <div class="col-md-6">
+                    <p class="message">Not registered? <a asp-action="Register">Register</a></p>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="form">
+        <h3>External Login</h3>
+        <hr />
+        @{
+            if(Model.ExternalLogins.Count == 0)
+            {
+                <div>No external login provider set.</div>
+            }
+            else
+            {
+                <form method="post" asp-action="ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl">
+                    <div>
+                        @foreach(var provider in Model.ExternalLogins)
+                        {
+                            <button type="submit" name="provider" value="@provider.Name" class="form form-button fa fa-google"
+                                    title="login at your @provider.DisplayName account">@provider.DisplayName</button>
+                        }
+                    </div>
+                </form>
+            }
+
+        }
+    </div>
+</div>
+
+
+@section scripts {
+
+    <script type="text/javascript">
+        $('.message a').click(function () {
+            $('form').animate({ height: "toggle", opacity: "toggle" }, "slow");
+            $('form').text("Not created yet!");
+        });
+    </script>
+
+
+}

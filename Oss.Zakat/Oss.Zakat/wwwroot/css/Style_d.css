@@ -1,0 +1,133 @@
+﻿body {
+}
+
+.footer{
+    padding:0px;
+    margin:-3%;
+    border:0px;
+    background:blue;
+    color:white;
+    text-align:center;
+}
+
+element.style {
+}
+
+p {
+    margin: 0 0 10px;
+
+}
+
+* {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+
+.ImageClass div img {
+    width: 100%;
+}
+
+.center {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+}
+
+    .center div img {
+        width: 70%;
+    }
+
+.ImageClass div .text {
+    color: blue;
+    font-size: 1.5vw;
+}
+@media screen and (min-width: 768px) and (max-width: 1500px) {
+
+    #textCenter {
+        color: #3b3d8e;
+        /* position: fixed;
+             line-height: 590%;*/
+        padding-top: 10%;
+        height: 100%;
+        width: 100%;
+        text-align: left;
+        font-size: 1.6vw;
+        /*  font-size: 100%*/
+    }
+
+    .boldp1 {
+        margin: 0 0 10px;
+        padding-left: 8%;
+        /*font-size: 120%;*/
+    }
+    .boldp {
+        text-align: center;
+        padding-left: 0px;
+        color: #3b3d8e;
+       
+    }
+}
+@media screen and (min-width: 576px) {
+
+    #textCenter {
+        color: #3b3d8e;
+        /* position: fixed;
+             line-height: 590%;*/
+        padding-top: 6%;
+  /*      padding-top: 10%;*/
+        height: 100%;
+        width: 100%;
+        text-align: left;
+        font-size: 2.1vw;
+        /*  font-size: 100%*/
+    }
+
+    .boldp1 {
+        margin: 0 0 10px;
+        padding-left: 8%;
+        /*font-size: 120%;*/
+    }
+}
+@media (min-width: 300px) and (max-width: 575px) {
+    /* .main-sidebar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        padding-top: 50px;
+        min-height: 100%;
+        width: 100%;
+        z-index: 810;
+        -webkit-transition: -webkit-transform .3s ease-in-out,width .3s ease-in-out;
+        -moz-transition: -moz-transform .3s ease-in-out,width .3s ease-in-out;
+        -o-transition: -o-transform .3s ease-in-out,width .3s ease-in-out;
+        transition: transform .3s ease-in-out,width .3s ease-in-out;
+    }*/
+    #textCenter {
+        color: #3b3d8e;
+        /* position: fixed;
+             line-height: 590%;*/
+        padding-top: 5%;
+        height: 100%;
+        width: 100%;
+        text-align: left;
+        font-size: 2.4vw;
+        /**/ /*font-size: 70%*/
+    }
+
+    .boldp1 {
+        margin: 0 0 10px;
+        padding-left: 8%;
+        /* font-size: 100%;*/
+    }
+
+
+
+    /*  .text {
+        font-size: 60%;
+        color: blue;
+    }*/
+}
+

@@ -1,0 +1,62 @@
+﻿@model IEnumerable<Oss.Zakat.Models.Entity.Recepient>;
+@{
+    ViewData["Title"] = "Recepient List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="col-lg-12 col-md-12 col-sm-12">
+    <div class="row">
+        <div class="box">
+            <div class="box-danger">
+                <div class="box-header bg-success">
+                    <h3>
+                        Recipient List:
+                        &nbsp;&nbsp;
+                        <a class="btn btn-default" href="/Recepient/Create">
+                            <i class="glyphicon glyphicon-plus"></i>
+                        </a>
+                    </h3>
+                </div>
+                <!-- /.box-header -->
+                <div class="box-body">
+                    <!--Body Will by Start Here-->
+
+                    <div class="table-responsive">
+                        <table id="tableX" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th class="text-center">S/L</th>
+                                    <th class="text-center">Recipient Type</th>
+                                    <th class="text-center">Contact Person</th>
+                                    <th class="text-center">Organization</th>
+
+                                    <th class="text-center">Phone Number</th>
+                                    <th class="text-center">Email</th>
+                                    <th class="text-center">Address</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var p in Model)
+                                {
+                                <tr>
+                                    <td class="text-center">@p.ID</td>
+                                    <td class="text-center">@p.RecepientTypeName</td>
+                                    <td class="text-center">@p.Name</td>
+                                    <td class="text-center">@p.OrganizationName</td>
+
+                                    <td class="text-center">@p.Phone</td>
+                                    <td class="text-center">@p.Email</td>
+                                    <td class="text-center">@p.Address</td>
+                                </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="box-footer">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

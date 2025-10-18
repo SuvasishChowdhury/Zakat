@@ -1,0 +1,400 @@
+﻿
+@{
+    ViewData["Title"] = "ZakatCalculate";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@section Styles {
+    <style type="text/css">
+        /*  .skin-blue .main-header .navbar {
+            background-color: #0f1176;
+        }*/
+        ::-webkit-input-placeholder { /* Chrome/Opera/Safari */
+            color: white;
+        }
+
+        ::-moz-placeholder { /* Firefox 19+ */
+            color: white;
+        }
+
+        :-ms-input-placeholder { /* IE 10+ */
+            color: white;
+        }
+
+        :-moz-placeholder { /* Firefox 18- */
+            color: white;
+        }
+
+        .box {
+            /*  position: absolute;*/
+            position: relative;
+            width: 90%;
+            font-size: 2.2vw;
+            text-align: center;
+            background: none !important;
+            border-top: none !important;
+            box-shadow: none !important;
+            /*         overflow-wrap: break-word;*/
+            /*  word-wrap: break-word;*/
+        }
+
+        input {
+            position: relative;
+            display: inline-block;
+            box-sizing: border-box;
+            border: none;
+            outline: none;
+        }
+
+        .child1 {
+            width: 61%;
+            background-color: #c8ef96;
+            padding: 10px;
+            border-radius: 15px 0 0 15px;
+            text-align: center;
+            white-space: normal;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+      
+        .child3 {
+            width: 61%;
+            background-color: #c8ef96;
+            padding: 10px;
+            border-radius: 15px 0 0 15px;
+            text-align: center;
+            white-space: normal;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+        /*    label + .child1 {
+            width: 61%;
+            background-color: #c8ef96;
+            padding: 10px;
+            border-radius: 15px 0 0 15px;
+            text-align: center;
+            white-space: normal;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            font-size: 1.2vw;
+        }*/
+            .child2 {
+            width: 36%;
+            /* background-color: yellow;*/
+            background: #808dff;
+            color: white;
+            left: -19px;
+            padding: 10px;
+            text-align: center;
+            border-radius: 15px 15px 15px 15px;
+        }
+        .child1N {
+            width: 61%;
+            background-color: #c8ef96;
+            padding: 3vw;
+            border-radius: 2.5vw 0 0 2.5vw;
+            text-align: center;
+            white-space: normal;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            font-size: 1.5vw;
+        }
+        .child2N {
+            width: 36%;
+            /* background-color: yellow; */
+            background: #808dff;
+            color: white;
+            /*  left: -19px;*/
+            /*  left: -2vw;*/
+            left: -3vw;
+            padding: 3vw;
+            text-align: center;
+            border-radius: 2.5vw 2.5vw 2.5vw 2.5vw;
+            font-size: 1.5vw;
+        }
+        .child3N {
+            width: 61%;
+            background-color: #c8ef96;
+            /* padding: 1vw;*/
+            /* padding: 1.4vw;*/
+            padding: 1.4vw 3.4vw 2vw 1.4vw;
+            /*  border-radius: 15px 0 0 15px;*/
+            border-radius: 2.5vw 0 0 2.5vw;
+            /* text-align: center;*/
+            text-align: justify;
+            white-space: normal;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            border: none;
+            font-size: 1.5vw;
+            resize: none;
+        }
+
+        .child2NN {
+            width: 36%;
+            /* background-color: yellow; */
+            background: #808dff;
+            color: white;
+            /*  left: -19px;*/
+            left: -3vw;
+            /* padding: 10px;*/
+            /*   padding: 3vw;
+            top: -3.8vw;*/
+            /*   padding: 2.5vw;
+            top: -3vw;*/
+            padding: 2.8vw;
+            top: -3.4vw;
+            text-align: center;
+            border-radius: 2.5vw 2.5vw 2.5vw 2.5vw;
+            font-size: 1.5vw;
+        }
+        .btnchild {
+            width: 90%;
+            /* background-color: yellow;*/
+            background: #c8ef96;
+            color: blue;
+            left: -19px;
+            padding: 10px;
+            text-align: center;
+            border-radius: 15px 15px 15px 15px;
+            font-weight: bold;
+            font-size: 1.5vw;
+        }
+
+        .rowPadding {
+            /*  padding: 10px*/
+            padding: 2vw;
+        }
+        .rowPadding2 {
+            /*  padding: 10px*/
+            /*padding: 2vw;*/
+            padding: 2vw 2vw 0;
+        }
+  
+
+        .rowPaddingPara {
+            padding-top: 15px;
+            padding-bottom: 5px;
+            text-align: left;
+            font-size: 1.7vw;
+            padding-left: 5%;
+        }
+    </style> }
+
+
+
+<div>
+    <div class="row rowPadding">
+        <div style="font-weight: bold">
+            <h1 style="color:blue;text-align:center"> যাকাতের হিসাব </h1>
+            <p style="text-align:center; font-size:1.7vw">যাকাতের সহজ হিসাব নিরূপণের জন্য নিচের ফরমটি পূরণ করুন </p>
+
+            @*<p style="text-align:left; font-size:1.7vw;padding-left:5%"><i class="glyphicon glyphicon-folder-close"></i> সম্পদ </p>
+            <p style="text-align:center; font-size:1.7vw;">ব্যাংক জমা,নগদ টাকা, স্বর্ণ রৌপ্য এবং অন্যান্য সম্পত্তি সম্পদ হিসেবে গন্য হবে। </p>
+            <p style="text-align:left; font-size:1.7vw;padding-left:5%"> স্বর্ণ ও রৌপ্যের যাকাত(বিক্রয়মূল্য) </p>*@
+
+        </div>
+    </div>
+    <div class="row" style="margin-left:4%">
+        <div class="DetailsCategory" style="" data-toggle="collapse" href="#boshkeDetails-1">
+
+            <div class="row rowPadding text">
+                <p class="iconPlus iconPlusGray " style="text-align:left;color:blue ; font-size:1.7vw;padding-left:5%"><i class="glyphicon glyphicon-folder-open"></i> সম্পদ  </p>
+                <p style="text-align:center; font-size:1.7vw;">ব্যাংক জমা,নগদ টাকা, স্বর্ণ রৌপ্য এবং অন্যান্য সম্পত্তি সম্পদ হিসেবে গন্য হবে। </p>
+                <p style="text-align:left; font-size:1.7vw;padding-left:5%"> স্বর্ণ ও রৌপ্যের যাকাত(বিক্রয়মূল্য) </p>
+            </div>
+
+        </div>
+        <!--<div class="col-lg-11">
+    <div class="input-group">
+        <div class="input-group-btn">
+            <button type="button" class="btn btn-danger">Action</button>
+        </div>-->
+        <!-- /btn-group -->
+        <!--<input type="text" class="form-control">
+        </div>
+    </div>-->
+        @*<div class="col-md-12" style="">*@
+        @*<div class="col-sm-8 col-md-8 col-lg-8 " style="background-color: #c8ef96;">
+            SORNO
+        </div>
+        <div class="col-sm-4 col-md-4 col-lg-4 " style="background-color: #808dff;color:white">
+            taka
+        </div>*@
+
+        @*<div class="box">*@
+        <div class="box detailsBoshkeColapse collapse in" id="boshkeDetails-1">
+
+            <div class="row rowPadding">
+                <input type="text" class="child1N" readonly value="২৪ ক্যারেট স্বর্ণ/জুয়েলারী " />
+                <input type="text" class="child2N" name="" placeholder="প্রকৃত মূল্য/পরিমাণ" />
+            </div>
+            <div class="row rowPadding">
+                <input type="text" class="child1N" readonly value="২২ ক্যারেট স্বর্ণ/জুয়েলারী " />
+                <input type="text" class="child2N" name="" placeholder="প্রকৃত মূল্য/পরিমাণ" />
+            </div>
+
+            <div class="row rowPadding">
+                <input type="text" class="child1N" readonly value="অন্যান্য স্বর্ণ বস্তু " />
+                <input type="text" class="child2N" name="" placeholder="প্রকৃত মূল্য/পরিমাণ" />
+            </div>
+            <div class="row rowPadding">
+                <input type="text" class="child1N" readonly value="রৌপ্য " />
+                <input type="text" class="child2N" name="" placeholder="প্রকৃত মূল্য/পরিমাণ" />
+            </div>
+
+            <div class="row rowPaddingPara">
+                <p style="">নগদ ও ব্যাংক জমার ওপর যাকাত(সঠিক মূল্য) </p>
+                @*-------------------------------------------------------=*@
+            </div>
+
+            <div class="row rowPadding">
+                <input type="text" class="child1N" readonly value="নগদ টাকা  " />
+                <input type="text" class="child2N" name="" placeholder="প্রকৃত মূল্য/পরিমাণ" />
+            </div>
+            <div class="row rowPadding">
+                <input type="text" class="child1N" readonly value="ব্যাংকে সেভিংস ও কারেন্ট আকাউন্টের ব্যালেন্স" />
+                <input type="text" class="child2N" name="" placeholder="প্রকৃত মূল্য/পরিমাণ" />
+            </div>
+
+            <div class="row rowPadding2">
+                @*  <span class="child3"> ফিক্সড ডিপোজিট, ডিপিএস, বিশেষ জমা (যেমন-হজ্জ, বিয়ে ইত্যাদির জন্য) </span>*@
+
+                <textarea class="child3N">ফিক্সড ডিপোজিট, ডিপিএস, বিশেষ জমা (যেমন-হজ্জ, বিয়ে ইত্যাদির জন্য)</textarea>
+                @*<input type="text" class="child1" readonly value="ফিক্সড ডিপোজিট, ডিপিএস, বিশেষ জমা (যেমন-হজ্জ, বিয়ে ইত্যাদির জন্য)  " />*@
+                <input type="text" class="child2NN" name="" placeholder="প্রকৃত মূল্য/পরিমাণ" />
+
+            </div>
+            <div class="row rowPadding">
+                <input type="text" class="child1N" readonly value="বীমা ও বীমা প্রিমিয়ামের বোনাস " />
+                <input type="text" class="child2N" name="" placeholder="প্রকৃত মূল্য/পরিমাণ" />
+            </div>
+            <div class="row rowPadding2">
+                @* <input type="text" class="child3N" readonly value="শেয়ার, স্টক, সঞ্চয়পত্র, বন্ড ইত্যাদি               (যাকাত প্রদানের দিনের মূল্য)" />*@
+                <textarea class="child3N">শেয়ার, স্টক, সঞ্চয়পত্র, বন্ড ইত্যাদি    (যাকাত প্রদানের দিনের মূল্য)</textarea>
+                <input type="text" class="child2NN" name="" placeholder="প্রকৃত মূল্য/পরিমাণ" />
+            </div>
+
+            <div class="row rowPaddingPara">
+                <p style="">স্বর্ণ ও রৌপ্যের যাকাত(বিক্রয় মূল্য) </p>
+                @*-------------------------------------------------------=*@
+            </div>
+
+            @*<div class="row rowPadding">
+                <input type="text" class="child1" readonly value="বন্ধু ও আত্মীয়দের কাছ থেকে নিশ্চিত ফেরত পাবে এমন ঋণ/পাওনা  " />
+                <input type="text" class="child2" name="" placeholder="প্রকৃত মূল্য/পরিমাণ" />
+            </div>*@
+            <div class="row rowPadding2">
+                @* <input type="text" class="child3N" readonly value="শেয়ার, স্টক, সঞ্চয়পত্র, বন্ড ইত্যাদি               (যাকাত প্রদানের দিনের মূল্য)" />*@
+                <textarea class="child3N">বন্ধু ও আত্মীয়দের কাছ থেকে নিশ্চিত ফেরত পাবে এমন ঋণ/পাওনা  </textarea>
+                <input type="text" class="child2NN" name="" placeholder="প্রকৃত মূল্য/পরিমাণ" />
+            </div>
+            @*<div class="row rowPadding">
+                <input type="text" class="child1" readonly value="জামানত হিসেবে জমা (যা ফেরত পাওয়া যাবে) এবং অগ্রিম পরিশোধিত " />
+                <input type="text" class="child2" name="" placeholder="প্রকৃত মূল্য/পরিমাণ" />
+            </div>*@
+            <div class="row rowPadding2">
+                @* <input type="text" class="child3N" readonly value="শেয়ার, স্টক, সঞ্চয়পত্র, বন্ড ইত্যাদি               (যাকাত প্রদানের দিনের মূল্য)" />*@
+                <textarea class="child3N">জামানত হিসেবে জমা (যা ফেরত পাওয়া যাবে) এবং অগ্রিম পরিশোধিত </textarea>
+                <input type="text" class="child2NN" name="" placeholder="প্রকৃত মূল্য/পরিমাণ" />
+            </div>
+            <div class="row rowPadding">
+                @*<label class="child1"> ফিক্সড ডিপোজিট, ডিপিএস, বিশেষ জমা(যেমন-হজ্জ, বিয়ে ইত্যাদির জন্য) </label>*@
+                <input type="text" class="child1N" readonly value="প্রভিডেন্ট ফান্ড (যদি উত্তোলনযোগ্য হয়)   " />
+                <input type="text" class="child2N" name="" placeholder="প্রকৃত মূল্য/পরিমাণ" />
+            </div>
+            <div class="row rowPadding2">
+                @* <input type="text" class="child3N" readonly value="শেয়ার, স্টক, সঞ্চয়পত্র, বন্ড ইত্যাদি               (যাকাত প্রদানের দিনের মূল্য)" />*@
+                <textarea class="child3N">জমি, বাড়ি, ফ্লাট যা পরবর্তীতে বিক্রি করে মুনাফা অর্জনের জন্য ক্রয় করা হয়েছে  </textarea>
+                <input type="text" class="child2NN" name="" placeholder="প্রকৃত মূল্য/পরিমাণ" />
+            </div>
+            @*<div class="row rowPadding">
+                <input type="text" class="child1" readonly value="জমি, বাড়ি, ফ্লাট যা পরবর্তীতে বিক্রি করে মুনাফা অর্জনের জন্য ক্রয় করা হয়েছে  " />
+                <input type="text" class="child2" name="" placeholder="প্রকৃত মূল্য/পরিমাণ" />
+            </div>*@
+            <div class="row rowPadding2">
+                @* <input type="text" class="child3N" readonly value="শেয়ার, স্টক, সঞ্চয়পত্র, বন্ড ইত্যাদি               (যাকাত প্রদানের দিনের মূল্য)" />*@
+                <textarea class="child3N">অন্যান্য আয়ের উৎস (যেমন- বেতন, সম্মানী, উপহার, পুরুস্কার, বাড়ি ভাড়া ইত্যাদি ) থেকে পরবর্তী উদ্বৃত্ত </textarea>
+                <input type="text" class="child2NN" name="" placeholder="প্রকৃত মূল্য/পরিমাণ" />
+            </div>
+            @*<div class="row rowPadding">
+                <input type="text" class="child1" readonly value="অন্যান্য আয়ের উৎস (যেমন- বেতন, সম্মানী, উপহার, পুরুস্কার, বাড়ি ভাড়া ইত্যাদি ) থেকে পরবর্তী উদ্বৃত্ত " />
+                <input type="text" class="child2" name="" placeholder="প্রকৃত মূল্য/পরিমাণ" />
+            </div>*@
+
+
+
+
+        </div>
+        @*</div>*@
+    </div>
+    <div class="row" style="margin-left:4%">
+        <div class="DetailsCategory" style="" data-toggle="collapse" href="#boshkeDetails-2">
+
+            <div class="row rowPadding text">
+                <p class="iconPlus iconPlusGray " style="text-align:left;color:blue ; font-size:1.7vw;padding-left:5%"><i class="glyphicon glyphicon-folder-open"></i> দায়  </p>
+            </div>
+        </div>
+
+        <div class="row rowPaddingPara">
+            <p style="">অন্যের নিকট দেনা দায় হিসেবে গণ্য  </p>
+            @*-------------------------------------------------------=*@
+        </div>
+        @*<div class="box">*@
+    <div class="box detailsBoshkeColapse collapse in" id="boshkeDetails-2">
+
+        <div class="row rowPadding2">
+            @* <input type="text" class="child3N" readonly value="শেয়ার, স্টক, সঞ্চয়পত্র, বন্ড ইত্যাদি               (যাকাত প্রদানের দিনের মূল্য)" />*@
+            <textarea class="child3N">বর্তমান যাকাত অর্থবছরে পরিশোধযোগ্য ব্যাক্তি-দেনা </textarea>
+            <input type="text" class="child2NN" name="" placeholder="প্রকৃত মূল্য/পরিমাণ" />
+        </div>
+        <div class="row rowPadding2">
+            @* <input type="text" class="child3N" readonly value="শেয়ার, স্টক, সঞ্চয়পত্র, বন্ড ইত্যাদি               (যাকাত প্রদানের দিনের মূল্য)" />*@
+            <textarea class="child3N">বর্তমান যাকাত অর্থবছরে পরিশোধযোগ্য ব্যাংক লোন</textarea>
+            <input type="text" class="child2NN" name="" placeholder="প্রকৃত মূল্য/পরিমাণ" />
+        </div>
+
+       
+
+
+        <div class="row rowPadding2">
+            @* <input type="text" class="child3N" readonly value="শেয়ার, স্টক, সঞ্চয়পত্র, বন্ড ইত্যাদি               (যাকাত প্রদানের দিনের মূল্য)" />*@
+            <textarea class="child3N">অন্যান্য দেনা (যেমন- বাড়ি ভাড়া, ট্যাক্স, ইউটিলিটি বিল ইত্যাদি </textarea>
+            <input type="text" class="child2NN" name="" placeholder="প্রকৃত মূল্য/পরিমাণ" />
+        </div>
+
+    </div>
+    </div>
+    <div class="row" style="margin-left:4%">
+        <div class="row rowPaddingPara">
+            <p style="">যাকাত হিসাব করতে হবে চন্দ্র বছর ধরে । যদি কেহ ইংরেজী বছর বিবেচনা করে যাকাত প্রদান করতে চায়, তাকে অবশ্যই ২.৫৮% হিসেবে যাকাত প্রদান করতে হবে।   </p>
+            @*-------------------------------------------------------=*@
+        </div>
+        <div class="row rowPaddingPara">
+            <button class="btn btnchild " style="">ক্যালকুলেট যাকাত </button>
+        </div>
+    </div>
+    </div>
+    @section scripts {
+        <script>
+            $(document).ready(function () {
+                if ($(".detailsBoshkeColapse").hasClass('in')) {
+                    var icon = $(this)
+                    icon.prev(".DetailsCategory").find('.iconPlus i').removeClass('glyphicon-folder-close').addClass('glyphicon-folder-open');
+                }
+
+                $('.DetailsCategory').click(function () {
+                    if ($(this).next().hasClass('in')) {
+
+                        $(this).find('.text .iconPlus i').toggleClass('glyphicon-folder-open').toggleClass('glyphicon-folder-close');
+                        $(this).find('.text .iconPlus').toggleClass('iconPlusRed').toggleClass('iconPlusGray');
+
+                    } else {
+                        $(this).find('.text .iconPlus i').toggleClass('glyphicon-folder-close').toggleClass('glyphicon-folder-open');
+                        $(this).find('.text .iconPlus').toggleClass('iconPlusGray').toggleClass('iconPlusRed');
+                    }
+                });
+
+
+            });
+        </script>
+    }

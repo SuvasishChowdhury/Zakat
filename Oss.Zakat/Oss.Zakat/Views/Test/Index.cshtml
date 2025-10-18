@@ -1,0 +1,224 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Styles {
+    <style type="text/css">
+
+        .child1H {
+            /* width: 100%; */
+            background-color: #c8ef96;
+            padding: 2vw;
+            text-align: center;
+            white-space: normal;
+            word-wrap: break-word;
+            font-size: 1.5vw;
+        }
+        .child2H {
+            /* width: 100%; */
+            color: blue;
+           /* padding: 2vw;*/
+            text-align: center;
+            white-space: normal;
+            word-wrap: break-word;
+            font-size: 1.5vw;
+        }
+        .h1H {
+        /*margin:5px ; padding:10px ;*/
+        color:blue;
+        font-size:2vw;
+        }
+        .boxh {
+            border: 0.5vw solid;
+            margin: 5px;
+    
+            padding: 4.5vw 3.5vw;
+            border-color: blue;
+            /*  border-color: blue col-xs-12 col-sm-12 col-md-12 col-lg-12*/
+        }
+        .boldpH {
+            text-align: center;
+            padding-left: 0px;
+            color: #3b3d8e;
+            padding-top: 6%;
+            /* padding-top: 10%; */
+            height: 100%;
+            width: 100%;
+            text-align: left;
+            font-size: 2.1vw;
+            padding-left: 4vw;
+        }
+
+    </style> 
+}
+
+<div>
+    <div class="row " style=" text-align: center; padding-bottom: 3vw; margin: 1vw">
+        @*<div class="col-xs-1 col-sm-1 col-md-1 col-lg-1">
+
+        </div>*@
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 boxh " style=" ">
+
+
+            <div class="col-xs-4  col-sm-4 col-md-4 col-lg-4" style="border-right:1px solid ;">
+                <img style="width: 15vw;" src="~/images/CZM.png" />
+            </div>
+
+            <div class="col-xs-8 col-sm-8 col-md-8 col-lg-" style="padding: 0px 0px 0px 10px;">
+
+
+
+                <div class="row boldpH" id="">
+                    <p class="" style=""> <b>Exploring Potentials of Zakat</b></p>
+                </div>
+
+
+            </div>
+
+
+
+        </div>
+        @*<div class="col-sm-1 col-md-1 col-lg-1"></div>*@
+    </div>
+
+    <div class="row " style="background-color:#c8ef96; text-align: center;">
+        @*<div class="d-flex justify-content-center">...</div>*@
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 " style="margin: 5px; padding: 10px 10px 0; ">
+
+
+            <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3">
+
+                <img style="width:70%"  src="~/images/Dashboard/CzmHome.png" />
+                <p class="child1H">
+                    সিজেডএম সম্পর্কে
+                </p>
+            </div>
+            <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3">
+
+                <img style="width:70%"  src="~/images/Dashboard/Home page.png" />
+                <p class="child1H">
+                    যাকাত সম্পর্কে
+                </p>                
+                @*<img style="width:70%" src="~/images/Dashboard/Community.jpg" />*@
+            </div>
+            <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3">
+
+                <img style="width:70%" src="~/images/Dashboard/DolerHome.png" />
+                <p class="child1H">
+                    যাকাত/সাদাকাহ প্রদান                </p>
+                @*<img style="width:40%" src="~/images/Doller.png" />*@
+            </div>
+            <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3">
+
+
+                <img style="width:70%" src="~/images/Dashboard/CalHome.png" />
+                @*<img style="width:40%" src="~/images/Dashboard/cal21.png" />*@
+                <p class="child1H">
+                    যাকাত ক্যালকুলেটর 
+                </p>
+            </div>
+
+
+
+        </div>
+
+    </div>
+    <div class="row " style="text-align: center;">
+        <div class="col-sm-10 col-md-10 col-lg-10" style=" margin:5px ; padding: 1vw; ">
+
+            <p class="h1H" style="">
+                <u>
+                    <b >
+                        যাকাত ভিত্তিক কর্মসূচী
+                    </b>
+                </u>
+            </p>
+
+        </div>
+
+    </div>
+    <div class="row " style=" text-align: center;">
+        @*<div class="d-flex justify-content-center">...</div>*@
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 ImageClass " style="margin: 5px; padding: 10px; ">
+
+
+            <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
+                @*<img src="~/images/insaniat.png" />*@
+                @*<img src="~/images/Dashboard/insaniat1.png" />*@
+
+                <img src="~/images/Dashboard/insaniat (1).png" />
+               
+                <p class="child2H">জরুরী মানবিক সহায়তা কর্মসূচী </p>
+
+            </div>
+            <div class="col-xs-4  col-sm-4 col-md-4 col-lg-4">
+                @*<img src="~/images/jeebika.png" />*@
+                <img src="~/images/Dashboard/jeebika.png" />
+                <p class="child2H">আয়বর্ধন ও মানব উন্নয়ন কর্মসূচী </p>
+            </div>
+            <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
+                @*<img src="~/images/mudareeb.png" />*@
+
+     
+                <img src="~/images/Dashboard/mudareeb (4).png" />
+                <p class="child2H">ক্ষুদ্র উদ্দোক্তা উন্নয়ন কর্মসূচী </p>
+            </div>
+        </div>
+    </div>
+    <div class="row " style=" text-align: center;">
+        @*<div class="d-flex justify-content-center">...</div>*@
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 ImageClass " style="margin: 5px; padding: 10px; ">
+
+
+            <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
+
+                @*<img src="~/images/bikash.png" />*@
+                <img src="~/images/Dashboard/bikash.png" />
+                <p class="child2H">কারিগরি প্রশিক্ষণ ও কর্মসংস্থান কর্মসূচী </p>
+
+            </div>
+            <div class="col-xs-4  col-sm-4 col-md-4 col-lg-4">
+
+                @*<img src="~/images/ferdousi.png" />*@
+         
+                <img src="~/images/Dashboard/ferdousi (1).png" />
+                <p class="child2H">স্বাস্থ্যসেবা কর্মসূচী </p>
+
+            </div>
+            <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
+                @*<img src="~/images/gulbagicha.png" />*@
+                <img src="~/images/Dashboard/gulbagicha.png" />
+                <p class="child2H">শিক্ষা ও পুষ্টী সহায়তা কর্মসূচী </p>
+
+            </div>
+        </div>
+    </div>
+    <div class="row center " style=" text-align: center;">
+        @*<div class="d-flex justify-content-center">...</div>*@
+       
+        <div class="col-sm-12 col-md-12 col-lg-12 ImageClass  center" style="margin: 5px; padding: 10px; ">
+            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+                @*<img class="center" src="~/images/genius.png" />*@
+                <img src="~/images/Dashboard/genius.png" />
+                <p class="child2H"> বৃত্তি কর্মসূচী </p>
+            </div>
+            <div class="col-xs-6  col-sm-6 col-md-6 col-lg-6">
+                @*<img class="center" src="~/images/awah.png" />*@
+                <img src="~/images/Dashboard/awah.png" />
+                <p class="child2H"> সচেতনতা সৃষ্টি কর্মসূচী </p>
+            </div>
+
+        </div>
+      
+    </div>
+
+    <div class="row  " >
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="background: blue; color: white; text-align: center;">
+            <p>যাকাত / সাদাকাহ প্রদান </p>
+        </div>
+    </div>
+    </div>
+
+

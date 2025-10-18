@@ -1,0 +1,295 @@
+﻿@using Microsoft.AspNetCore.Identity;
+@using Oss.Zakat.Models.Entity;
+
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Zakat</title>
+
+
+    @*<link rel="shortcut icon" href="~/Content/Background/favicon.ico" type="image/x-icon" />*@
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    @*<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">*@
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery.bootstrapvalidator/0.5.3/css/bootstrapValidator.min.css">
+    @*<link rel="stylesheet" href="https://jqueryvalidation.org/files/demo/site-demos.css">*@
+    @*<link href="~/css/style1.css" rel="stylesheet" />*@
+    <link href="~/css/site.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    @*<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/onsen/2.10.6/css/ionicons/css/ionicons.min.css">*@
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.8/css/AdminLTE.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.8/css/skins/_all-skins.min.css">
+    @*<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/morris.js/0.5.1/morris.min.js">*@
+    @*<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jvectormap/2.0.4/jquery-jvectormap.css">*@
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.8.0/css/bootstrap-datepicker.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-daterangepicker/3.0.3/daterangepicker.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/3.5.4/select2.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/3.5.4/select2-bootstrap.min.css">
+    @*<link rel="stylesheet" href="https://cdn.datatables.net/1.10.19/css/dataTables.bootstrap.min.css">*@
+    @*<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"/>*@
+    <link href="~/Style/bootstrap3-wysihtml5.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Poppins:400,600&display=swap" rel="stylesheet">
+    @*<link href="~/css/style1.css" rel="stylesheet" />*@
+<link href="~/css/Style_d.css" rel="stylesheet" />
+    <style>
+        .navbar .navbar-static-top .sidebar-toggle:hover {
+            background-color: #4d4d4d;
+        }
+    </style>
+    @RenderSection("styles", required: false)
+</head>
+<body class="skin-blue sidebar-mini">
+    <div class="wrapper">
+        <header class="main-header">
+            @*<a href="~/Home/Index" class="logo">
+                <span class="logo-mini"><b>Zakat</b></span>
+                <span class="logo-lg"><b>CZM Zakat APP</b></span>
+            </a>*@
+            @*@if (SignInManager.IsSignedIn(User) && User.IsInRole("Admin"))
+            {
+                <a href="~/Transaction/RecepientGroupWiseSummary" class="logo">
+                    <span class="logo-mini"><b>Zakat</b></span>
+                    <span class="logo-lg"><b>Oss Zakat App</b></span>
+                </a>
+            }
+            else
+            {
+                <a href="~/Home/Index" class="logo">
+                    <span class="logo-mini"><b>Zakat</b></span>
+                    <span class="logo-lg"><b>OSS Zakat App</b></span>
+                </a>
+            }*@
+            <nav class="navbar navbar-static-top" style="background-color:blue;">
+                <!-- Sidebar toggle button-->
+                <a href="~/Home/Index" class="sidebar-toggle" data-toggle="push-menu" role="button" style="background-h">
+                    <span class="sr-only">Toggle navigation</span>
+                </a>
+
+                <a class="navbar-brand" href="~/Home/Index" role="button">
+                    <i class="glyphicon glyphicon-home"></i>
+                </a>
+                <div class="navbar-custom-menu">
+                    <ul class="nav navbar-nav">
+
+                        <li class="nav-item">
+
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Notice_Info" asp-action="Index"><i class="fa fa-bell" aria-hidden="true" style="color:white; font-size:20px;"></i></a>
+
+                        </li>
+                        <li class="dropdown user user-menu">
+                            <a href="#" class="dropdown-toggle loginUser" data-toggle="dropdown">
+                                <img src="~/images/MiniNoPic.jpg" class="user-image" alt="User Image" />
+                                <span class="hidden-xs">
+                                    Salam @User.Identity.Name!
+                                </span>
+                            </a>
+                            <ul class="dropdown-menu" style="background-color:blue;">
+                                <!-- User image -->
+                                <li class="user-header" style="background-color:blue;">
+                                    <img src="~/images/MiniNoPic.jpg" class="img-circle" alt="User Image" />
+                                    <p>@User.Identity.Name</p>
+                                </li>
+                                <!-- Menu Footer-->
+                                <li class="user-footer">
+                                    <div class="pull-left">
+                                        @*<a href="#" class="btn btn-default btn-flat">Profile</a>*@
+                                    </div>
+                                    <div class="pull-right">
+                                        @if (SignInManager.IsSignedIn(User))
+                                        {
+                                            <a asp-action="logout" asp-controller="Account" class="btn btn-default btn-flat">
+                                                Logout
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <a asp-action="logout" asp-controller="Account" class="btn btn-default btn-flat">
+                                                Login
+                                            </a>
+                                        }
+                                    </div>
+                                </li>
+
+                            </ul>
+
+                        </li>
+
+                    </ul>
+                </div>
+            </nav>
+        </header>
+
+        <aside class="main-sidebar">
+            <section class="sidebar">
+                <ul class="sidebar-menu" data-widget="tree">
+                    <li class="header">MENU</li>
+                    <li><a href="/Abouts/Index"><i class="fa fa-files-o"></i>সেন্টার ফর যাকাত ম্যানেজমেন্ট</a></li>
+                    <li><a href="/about_zakat/Index"><i class="fa fa-files-o"></i>যাকাতের বিধিবিধান</a></li>
+                    <li><a href="/programs/Index"><i class="fa fa-files-o"></i>যাকাত ভিত্তিক কর্মসূচী</a></li>
+                    <li><a href="/Calculators/ZakatCalculate"><i class="fa fa-files-o"></i>যাকাতের হিসাব</a></li>
+                    <li><a href="/Transaction/Payment"><i class="fa fa-files-o"></i>যাকাত বা সদাকাহ্‌ আদায়</a></li>
+                    <li><a href="/Contact/Index"><i class="fa fa-files-o"></i>যোগাযোগ</a></li>
+                    <li class="treeview">
+
+                        @*@if (SignInManager.IsSignedIn(User) && User.IsInRole("SuperAdmin, Admin") || SignInManager.IsSignedIn(User) && User.IsInRole("Admin"))
+        {
+            <a href="#">
+                <i class="fa fa-files-o"></i>
+                <span>Administration</span>
+                <span class="pull-right-container">
+                    <i class="fa fa-angle-left pull-right"></i>
+                </span>
+            </a>
+            <ul class="treeview-menu">
+                <li><a href="/Administration/ListUser"><i class="fa fa-circle-o"></i>User List</a></li>
+            </ul>
+            <ul class="treeview-menu">
+                <li><a href="/Administration/NisabValue"><i class="fa fa-circle-o"></i>Nisab Value</a></li>
+            </ul>
+        }*@
+
+                        @if (SignInManager.IsSignedIn(User) && User.IsInRole("SuperAdmin"))
+                        {
+                            <ul class="treeview-menu">
+                                <li><a href="/Administration/Index"><i class="fa fa-circle-o"></i>Role List</a></li>
+                            </ul>
+                        }
+                        @if (SignInManager.IsSignedIn(User) && User.IsInRole("Admin"))
+                        {
+                            <a href="#">
+                                <i class="fa fa-files-o"></i>
+                                <span>Setting</span>
+                                <span class="pull-right-container">
+                                    <i class="fa fa-angle-left pull-right"></i>
+                                </span>
+                            </a>
+                            <ul class="treeview-menu">
+                                <li><a href="/Administration/ListUser"><i class="fa fa-circle-o"></i>User List</a></li>
+                            </ul>
+                        }
+                        @if (SignInManager.IsSignedIn(User) && User.IsInRole("Admin"))
+                        {
+                            <a href="#">
+                                <i class="fa fa-files-o"></i>
+                                <span>Administration</span>
+                                <span class="pull-right-container">
+                                    <i class="fa fa-angle-left pull-right"></i>
+                                </span>
+                            </a>
+                            <ul class="treeview-menu">
+                                <li><a href="/Administration/NisabValue"><i class="fa fa-circle-o"></i>Nisab Value</a></li>
+                            </ul>
+                        }
+                    </li>
+
+
+                </ul>
+            </section>
+        </aside>
+        <div class="content-wrapper">
+            <section class="content">
+                @RenderBody()
+            </section>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="background: blue; color: white; text-align: center; padding:5px 0 5px 0;">
+                @*<a href="~/Transaction/Payment">
+            <img style="width:6%" src="~/images/bosta (2).png" />
+            যাকাত / সাদাকাহ প্রদান
+        </a>*@
+                <a href="https://czm-bd.org/pay_zakat/">
+                    <img style="width:6%" src="~/images/bosta (2).png" />
+                    যাকাত / সাদাকাহ প্রদান
+                </a>
+            </div>
+        </div>
+        <footer class="main-footer" style="text-align:center;">
+            <strong>Developed By: <a href="https://www.oss.com.bd" target="_blank" >Optimum Solution and Services Ltd</a></strong>
+            @*<a href="/Home/Index" class="btn btn-sm btn-info"><i class="fa fa-angle-left"></i>Back</a>*@
+            <div class="pull-right hidden-xs">
+                <b>Version</b> 1.0.0
+            </div>
+        </footer>
+    </div>
+    <!-- ./wrapper -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.js"></script>
+    <script>
+        $.widget.bridge('uibutton', $.ui.button);
+    </script>
+    @*<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>*@
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.bootstrapvalidator/0.5.3/js/bootstrapValidator.min.js"></script>
+    @*<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.0/jquery.validate.min.js"></script>*@
+
+
+    @*<script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>*@
+    @*<script src="https://cdnjs.cloudflare.com/ajax/libs/morris.js/0.5.1/morris.min.js"></script>*@
+    @*<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-sparklines/2.1.2/jquery.sparkline.min.js"></script>*@
+    @*<script src="https://cdnjs.cloudflare.com/ajax/libs/jvectormap/1.2.2/jquery-jvectormap.min.js"></script>*@
+    @*<script src="https://cdnjs.cloudflare.com/ajax/libs/jvectormap/1.2.2/jquery-jvectormap.js"></script>*@
+    @*<script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery-Knob/1.2.12/jquery.knob.min.js"></script>*@
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.23.0/moment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-daterangepicker/3.0.3/daterangepicker.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.8.0/js/bootstrap-datepicker.min.js"></script>
+    @*<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/3.5.4/select2.min.js"></script>*@
+    <!-- Include Select2 JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/3.5.0/select2.min.js"></script>
+    @*<script src="https://cdnjs.cloudflare.com/ajax/libs/ckeditor/4.11.2/ckeditor.js"></script>*@
+    <script src="https://cdn.ckeditor.com/4.15.1/standard/ckeditor.js"></script>
+    @*<script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery-slimScroll/1.3.8/jquery.slimscroll.min.js"></script>*@
+    @*<script src="https://cdnjs.cloudflare.com/ajax/libs/fastclick/1.0.6/fastclick.js"></script>*@
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.8/js/adminlte.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.8/js/demo.js"></script>
+    <script src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js"></script>
+    @*<script src="~/Scripts/jquery.tabletojson.js"></script>*@
+    <script src="https://cdn.datatables.net/1.10.19/js/dataTables.bootstrap.min.js"></script>
+    @* <script src="~/style/bootstrap-wysihtml5/bootstrap3-wysihtml5.all.js"></script>*@
+    <script src="~/Style/bootstrap3-wysihtml5.all.js"></script>
+    <script src="~/js/script1.js"></script>
+
+    <style>
+        .linkPointer:hover {
+            cursor: pointer;
+        }
+    </style>
+
+    <script type="text/javascript">
+        $(function () {
+            $('.textarea').wysihtml5()
+            $('.datePicker').datepicker({
+                format: "yyyy/m/d",
+                autoclose: true
+            });
+
+
+
+            $("#tableX").DataTable({
+                "bDeferRender": true
+            })
+
+            $("#tableY").DataTable({
+                "bDeferRender": true
+                // "order": ASC
+            })
+            $('.searchingDropdown').select2();
+
+
+
+        })
+
+
+
+    </script>
+
+    @RenderSection("scripts", required: false)
+
+</body>
+</html>
+
